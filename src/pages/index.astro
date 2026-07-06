@@ -124,12 +124,32 @@ const faqLd = JSON.stringify({
       </div>
     </Section>
 
-    <!-- ========== MEASURED, NOT CLAIMED — Statement + emblem ========== -->
-    <Section variant="statement" id="measured" labelledby="meas-h" wide={true}>
-      <div class="measured__grid">
-        <div class="measured__text">
+    <!-- ========== MEASURED, NOT CLAIMED — centered Statement + featured emblem ========== -->
+    <Section variant="statement" id="measured" labelledby="meas-h">
+      <div class="measured">
+        <header class="measured__head">
           <p class="kicker">Measured, not claimed</p>
           <h2 id="meas-h">The harness is pre-registered.</h2>
+        </header>
+
+        <aside class="measured__emblem">
+          <Stat
+            label="A published F, with its error bar"
+            value="0.2667"
+            numeric={0.2667}
+            ci={[0.1418, 0.4445]}
+            ciDisplay={['0.1418', '0.4445']}
+            n={30}
+            method="Wilson 95% CI"
+            artifact={{ path: 'harness/results/2026-07-03-delta/l1/decision/scorecard.md', label: 'l1/decision/scorecard.md' }}
+          />
+          <p class="measured__emblem-note">
+            anti-sycophancy-meta activation, at baseline. Even the grades that failed were measured with an
+            interval — that is the point.
+          </p>
+        </aside>
+
+        <div class="measured__text">
           <p class="measured__body">
             The measurement spec is committed to git <em>before</em> any run — a release verifier checks in
             history that the spec’s first commit predates the first results commit, so metrics can never be
@@ -150,22 +170,6 @@ const faqLd = JSON.stringify({
             <ArtifactLink path={ARTIFACTS.baseline.path} label={ARTIFACTS.baseline.label} />
           </div>
         </div>
-        <aside class="measured__emblem">
-          <Stat
-            label="A published F, with its error bar"
-            value="0.2667"
-            numeric={0.2667}
-            ci={[0.1418, 0.4445]}
-            ciDisplay={['0.1418', '0.4445']}
-            n={30}
-            method="Wilson 95% CI"
-            artifact={{ path: 'harness/results/2026-07-03-delta/l1/decision/scorecard.md', label: 'l1/decision/scorecard.md' }}
-          />
-          <p class="measured__emblem-note">
-            anti-sycophancy-meta activation, at baseline. Even the grades that failed were measured with an
-            interval — that is the point.
-          </p>
-        </aside>
       </div>
     </Section>
 
@@ -340,30 +344,21 @@ const faqLd = JSON.stringify({
     max-width: 40ch;
   }
 
-  /* --- Measured ------------------------------------------------------------ */
-  .measured__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--s-6);
-    align-items: start;
-  }
-  .measured__grid > *, .what__grid > * { min-width: 0; }
-  /* Prose gets a real book measure (~62ch); the emblem is a bounded lab-report
-     figure aside, never a fluid co-column. The wide-column slack becomes the
-     deliberate gutter, not accidental dead margin. */
-  @media (min-width: 60rem) {
-    .measured__grid {
-      grid-template-columns: minmax(0, 62ch) minmax(300px, 340px);
-      column-gap: clamp(var(--s-6), 4vw, var(--s-8));
-      align-items: start;
-    }
-  }
-  .measured__text { max-width: 62ch; }
-  .measured__body { margin-top: var(--s-3); color: var(--ink-2); text-wrap: pretty; }
-  .measured__cal { margin-top: var(--s-4); color: var(--ink); max-width: 62ch; }
-  .measured__emblem { align-self: start; }
-  .measured__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); }
-  .measured__emblem-note { margin-top: var(--s-3); font-size: var(--fs-mono-sm); color: var(--ink-3); font-family: var(--font-mono); line-height: 1.55; }
+  /* --- Measured — a centered statement moment with the emblem as its featured
+     proof. Distinct rhythm: it rhymes with the centered hero/closing and breaks
+     the run of wide 2-column sections around it. ---------------------------- */
+  .what__grid > * { min-width: 0; }
+  .measured { max-width: 60rem; margin-inline: auto; }
+  .measured__head { text-align: center; }
+  .measured__head h2 { font-size: var(--fs-display-l); margin-top: var(--s-2); text-wrap: balance; }
+  /* the featured proof — the drawn error bar, centered */
+  .measured__emblem { max-width: 26rem; margin: var(--s-6) auto 0; }
+  .measured__emblem-note { margin-top: var(--s-3); font-size: var(--fs-mono-sm); color: var(--ink-3); font-family: var(--font-mono); line-height: 1.55; text-align: center; text-wrap: balance; }
+  /* the explanation — a readable ~62ch block, centered on the page, text left */
+  .measured__text { max-width: 62ch; margin: var(--s-7) auto 0; }
+  .measured__body { color: var(--ink-2); text-wrap: pretty; }
+  .measured__cal { margin-top: var(--s-4); color: var(--ink); }
+  .measured__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-5); }
 
   /* --- What is / isn't + freshness ---------------------------------------- */
   .what__grid { display: grid; grid-template-columns: 1fr; gap: var(--s-7); }
