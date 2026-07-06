@@ -85,7 +85,13 @@ const payload = lines.join('\n');
       background-color var(--dur-hover) var(--ease-hover);
   }
   .copy-cmd__btn:hover { border-color: var(--ember-ink); color: var(--ember-ink); }
+  /* The active (hero/closing/footer) install command is THE primary action:
+     a filled-ink button, the one unambiguous "do this" target. Accent stays
+     reserved for the $ caret — ink fill is lock-safe. */
+  .copy-cmd.is-active .copy-cmd__btn { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .copy-cmd.is-active .copy-cmd__btn:hover { background: var(--ember-ink); border-color: var(--ember-ink); color: var(--paper); }
   .copy-cmd__btn[data-copied] { color: var(--ember-ink); border-color: var(--ember-ink); }
+  .copy-cmd.is-active .copy-cmd__btn[data-copied] { background: var(--paper); color: var(--ember-ink); border-color: var(--ember-ink); }
   .copy-cmd__btn-label[hidden] { display: none; }
 </style>
 

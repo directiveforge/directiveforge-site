@@ -26,10 +26,10 @@ const hi = ci ? xOf(ci[1]) : null;
 <figure class="stat">
   <figcaption class="stat__label kicker">{label}</figcaption>
   <div class="stat__value mono">{value}</div>
-  <svg class="stat__plot" viewBox={`0 0 ${W} ${H}`} role="img"
-    aria-label={`${label}: ${value}${ci ? `, 95% CI ${ciDisplay?.[0]} to ${ciDisplay?.[1]}` : ''}${n ? `, n=${n}` : ''}`}>
+  <svg class="stat__plot" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+    <line class="stat__axis" x1={padL} y1={axisY} x2={W - padR} y2={axisY} vector-effect="non-scaling-stroke" />
     {gl.map((g) => (
-      <line class="stat__grid" x1={g.x} y1="6" x2={g.x} y2={axisY + 8} vector-effect="non-scaling-stroke" />
+      <line class="stat__grid" x1={g.x} y1={axisY - 4} x2={g.x} y2={axisY + 4} vector-effect="non-scaling-stroke" />
     ))}
     {gl.map((g) => (
       <text class="stat__axislabel" x={g.x} y={H - 2} text-anchor={g.v === 0 ? 'start' : g.v === 1 ? 'end' : 'middle'}>{g.v === 0 ? '0' : g.v === 1 ? '1.0' : '0.5'}</text>
@@ -55,7 +55,11 @@ const hi = ci ? xOf(ci[1]) : null;
   .stat {
     border: var(--hair) solid var(--rule);
     border-radius: var(--radius);
-    background: var(--paper);
+    /* graph-paper ground — the error bar sits on the measurement grid (matches the OG) */
+    background:
+      linear-gradient(to right, var(--grid-line) var(--hair), transparent var(--hair)) 0 0 / 2rem 2rem,
+      linear-gradient(to bottom, var(--grid-line) var(--hair), transparent var(--hair)) 0 0 / 2rem 2rem,
+      var(--paper);
     padding: var(--s-4);
   }
   .stat__label { display: block; margin-bottom: var(--s-2); }
@@ -68,9 +72,10 @@ const hi = ci ? xOf(ci[1]) : null;
     font-variant-numeric: tabular-nums;
   }
   .stat__plot { width: 100%; height: auto; display: block; margin: var(--s-3) 0 var(--s-2); overflow: visible; }
-  .stat__grid { stroke: var(--grid-line); stroke-width: 1; }
-  .stat__axislabel { font-family: var(--font-mono); font-size: 20px; fill: var(--ink-3); }
-  .stat__ci line { stroke: var(--ember); stroke-width: 2.5; }
+  .stat__axis { stroke: var(--rule); stroke-width: 1; }
+  .stat__grid { stroke: var(--rule-strong); stroke-width: 1; }
+  .stat__axislabel { font-family: var(--font-mono); font-size: 26px; fill: var(--ink-3); letter-spacing: -0.02em; }
+  .stat__ci line { stroke: var(--ember); stroke-width: var(--ci-stroke); }
   .stat__dot { fill: var(--ink); }
   .stat__foot { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
   .stat__ci-read { font-size: var(--fs-mono-sm); color: var(--ink-2); }

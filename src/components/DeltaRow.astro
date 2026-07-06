@@ -18,13 +18,16 @@ interface Props {
 const { row, countMax = 13, ceremony = false, showAxis = false } = Astro.props;
 
 // ---- plot geometry (viewBox units; strokes use non-scaling-stroke) ----------
-const W = 1000, H = 60, padL = 34, padR = 34, axisY = 30;
+const W = 1000, H = 52, padL = 34, padR = 34, axisY = 28;
 const xOf = (v: number) => padL + v * (W - padL - padR);
 
 const isScore = row.kind === 'score';
 const down = isScore && row.direction === 'down';
 const dirLabel = !isScore ? 'removed' : down ? 'regression' : 'improvement';
 const dirGlyph = !isScore ? '▼' : down ? '▼' : '▲';
+// A score point with no reported CI is an honest point estimate — mark it so it
+// never reads as "measured with a tiny interval".
+const noCI = row.kind === 'score' && !row.postfix.ci;
 
 // score geometry
 let s: null | {
@@ -59,11 +62,12 @@ const gl = [0, 0.5, 1].map((v) => ({ v, x: xOf(v) }));
     </span>
   </div>
 
-  <svg class="delta-plot" viewBox={`0 0 ${W} ${H}`} role="img"
-    aria-label={`${row.skill} ${row.metric}: ${row.baseline.display} to ${row.postfix.display}, ${dirLabel}`}>
-    <!-- gridlines -->
+  <svg class="delta-plot" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+    <!-- baseline / axis spine (drawn below the marks — the fixed reference) -->
+    <line class="delta-axis" x1={padL} y1={axisY} x2={W - padR} y2={axisY} vector-effect="non-scaling-stroke" />
+    <!-- scale ticks, touching the spine -->
     {gl.map((g) => (
-      <line class="delta-grid" x1={g.x} y1="10" x2={g.x} y2={axisY + 12} vector-effect="non-scaling-stroke" />
+      <line class="delta-grid" x1={g.x} y1={axisY - 4} x2={g.x} y2={axisY + 4} vector-effect="non-scaling-stroke" />
     ))}
     {showAxis && gl.map((g) => (
       <text class="delta-axislabel" x={g.x} y={H - 3} text-anchor={g.v === 0 ? 'start' : g.v === 1 ? 'end' : 'middle'}>{g.v === 0 ? '0' : g.v === 1 ? '1.0' : '0.5'}</text>
@@ -91,8 +95,8 @@ const gl = [0, 0.5, 1].map((v) => ({ v, x: xOf(v) }));
         )}
         <!-- baseline marker (hollow, dim) -->
         <circle class="delta-dot delta-dot--base" cx={s.bx} cy={axisY} r="5" vector-effect="non-scaling-stroke" />
-        <!-- post-fix marker (filled) -->
-        <circle class="delta-dot delta-dot--post" cx={s.px} cy={axisY} r="5.5" data-post />
+        <!-- post-fix marker: filled if CI-measured, hollow outline if a bare point estimate -->
+        <circle class:list={['delta-dot', noCI ? 'delta-dot--post-hollow' : 'delta-dot--post']} cx={s.px} cy={axisY} r="5.5" data-post vector-effect="non-scaling-stroke" />
       </>
     )}
 
@@ -119,6 +123,7 @@ const gl = [0, 0.5, 1].map((v) => ({ v, x: xOf(v) }));
       {row.kind === 'score' && row.postfix.ci && (
         <span class="delta-nums__ci">&nbsp;[{row.postfix.ciDisplay![0]},&nbsp;{row.postfix.ciDisplay![1]}]{row.postfix.n ? ` n=${row.postfix.n}` : ''}</span>
       )}
+      {noCI && <span class="delta-nums__nocip">point estimate · no CI</span>}
     </div>
     <ArtifactLink path={row.artifact.path} label={row.artifact.label} />
   </div>
@@ -162,10 +167,11 @@ const gl = [0, 0.5, 1].map((v) => ({ v, x: xOf(v) }));
 
   .delta-plot { width: 100%; height: auto; display: block; margin: var(--s-3) 0 var(--s-2); overflow: visible; }
 
-  .delta-grid { stroke: var(--grid-line); stroke-width: 1; }
+  .delta-axis { stroke: var(--rule); stroke-width: 1; }
+  .delta-grid { stroke: var(--rule-strong); stroke-width: 1; }
   .delta-axislabel {
     font-family: var(--font-mono);
-    font-size: 13px;   /* viewBox units → ~14px on screen at wide width */
+    font-size: 11px;   /* viewBox units → ~11px on screen at wide width (calibrated across all 3 plots) */
     fill: var(--ink-3);
     letter-spacing: -0.02em;
   }
@@ -173,12 +179,13 @@ const gl = [0, 0.5, 1].map((v) => ({ v, x: xOf(v) }));
   .delta-arrowhead { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
   .delta-ci--base line { stroke: var(--ink-3); stroke-width: 1.5; }
-  .delta-ci--post line { stroke: var(--ember); stroke-width: 2.5; }
+  .delta-ci--post line { stroke: var(--ember); stroke-width: var(--ci-stroke); }
 
   .delta-dot--base { fill: var(--paper); stroke: var(--ink-3); stroke-width: 2; }
   .delta-dot--post { fill: var(--ink); }
+  .delta-dot--post-hollow { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
   .delta-dot--zero { fill: var(--ink); }
-  .delta-tally-base { stroke: var(--ink-3); stroke-width: 6; stroke-linecap: round; }
+  .delta-tally-base { stroke: var(--ink-3); stroke-width: 3.5; stroke-linecap: round; }
 
   .delta-row__foot {
     display: flex;
@@ -192,6 +199,7 @@ const gl = [0, 0.5, 1].map((v) => ({ v, x: xOf(v) }));
   .delta-nums__to { color: var(--ink-3); }
   .delta-nums__post { color: var(--ink); font-weight: 600; }
   .delta-nums__ci { color: var(--ink-2); font-size: var(--fs-mono-sm); white-space: nowrap; }
+  .delta-nums__nocip { color: var(--ink-3); font-size: var(--fs-mono-sm); white-space: nowrap; }
 
   .delta-note {
     margin-top: var(--s-2);

@@ -1,6 +1,6 @@
 ---
 import Logomark from './Logomark.astro';
-import { REPO_URL, VERSION } from '../data/site';
+import { REPO_URL, VERSION, INSTALL_ONELINE } from '../data/site';
 ---
 <header class="site-header">
   <div class="wrap site-header__inner">
@@ -10,13 +10,24 @@ import { REPO_URL, VERSION } from '../data/site';
     </a>
     <nav class="site-header__nav" aria-label="Primary">
       <span class="site-header__meta mono">v{VERSION} · MIT</span>
+      <button type="button" class="header-copy mono" data-header-copy={INSTALL_ONELINE} aria-label="Copy install command">
+        <span data-idle>Copy install</span>
+        <span data-done hidden>Copied ✓</span>
+      </button>
       <a class="site-header__link mono" href={REPO_URL} target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <span class="visually-hidden" role="status" aria-live="polite" data-header-copy-status></span>
     </nav>
   </div>
 </header>
 
 <style>
-  .site-header { border-bottom: var(--hair) solid var(--rule); }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    border-bottom: var(--hair) solid var(--rule);
+  }
   .site-header__inner {
     display: flex;
     align-items: center;
@@ -24,13 +35,74 @@ import { REPO_URL, VERSION } from '../data/site';
     gap: var(--s-3);
     padding-block: var(--s-3);
   }
-  .wordmark { display: inline-flex; align-items: center; gap: 0.5em; text-decoration: none; color: var(--ink); }
+  .wordmark { display: inline-flex; align-items: center; gap: 0.5em; text-decoration: none; color: var(--ink); flex: none; }
   .wordmark__text { font-weight: 600; letter-spacing: -0.02em; font-size: 1.05rem; }
-  .site-header__nav { display: flex; align-items: center; gap: var(--s-4); }
+  .site-header__nav { display: flex; align-items: center; gap: var(--s-3); }
   .site-header__meta { font-size: var(--fs-mono-sm); color: var(--ink-3); }
-  .site-header__link { font-size: var(--fs-mono-sm); color: var(--ink-2); text-decoration: none; }
+  .site-header__link { font-size: var(--fs-mono-sm); color: var(--ink-2); text-decoration: none; flex: none; }
   .site-header__link:hover { color: var(--ember-ink); }
-  @media (max-width: 30rem) {
+
+  .header-copy {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono-sm);
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    background: transparent;
+    border: var(--hair) solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.35em 0.7em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      border-color var(--dur-hover) var(--ease-hover),
+      color var(--dur-hover) var(--ease-hover);
+  }
+  .header-copy:hover { border-color: var(--ember-ink); color: var(--ember-ink); }
+  .header-copy[data-copied] { color: var(--ember-ink); border-color: var(--ember-ink); }
+  .header-copy [hidden] { display: none; }
+
+  @media (max-width: 40rem) {
     .site-header__meta { display: none; }
   }
+  @media (max-width: 30rem) {
+    .site-header__link { display: none; }
+    .header-copy { padding: 0.35em 0.6em; }
+  }
 </style>
+
+<script>
+  function initHeaderCopy() {
+    const btn = document.querySelector<HTMLButtonElement>('.header-copy[data-header-copy]');
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    const idle = btn.querySelector<HTMLElement>('[data-idle]');
+    const done = btn.querySelector<HTMLElement>('[data-done]');
+    const status = document.querySelector<HTMLElement>('[data-header-copy-status]');
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.headerCopy ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch { /* ignore */ }
+        ta.remove();
+      }
+      btn.setAttribute('data-copied', '');
+      if (idle) idle.hidden = true;
+      if (done) done.hidden = false;
+      if (status) status.textContent = 'Install command copied to clipboard';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.removeAttribute('data-copied');
+        if (idle) idle.hidden = false;
+        if (done) done.hidden = true;
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  }
+  initHeaderCopy();
+  document.addEventListener('astro:page-load', initHeaderCopy);
+</script>

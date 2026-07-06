@@ -10,6 +10,10 @@
   src: url('/fonts/instrument-sans-var.woff2') format('woff2-variations');
   font-weight: 400 700;
   font-style: normal;
+  /* `swap` (not optional): the typeface IS the brand on a type-forward page, so we
+     never risk rendering the whole load in the Arial fallback. The metric-adjusted
+     fallbacks below hold CLS 0 through the swap, and the woff2 is tiny + preloaded,
+     so in practice Instrument Sans is present by first paint (swap imperceptible). */
   font-display: swap;
   font-optical-sizing: auto;
 }
@@ -51,17 +55,23 @@
   --grid-line:    oklch(0.945 0.003 90);   /* faint measurement-grid graph paper */
 
   /* --- The one accent: a calibrated ember (nods to "Forge"; not neon) ---- */
-  --ember:        oklch(0.585 0.16 42);    /* error bars, ceremony, fills */
-  --ember-ink:    oklch(0.475 0.145 40);   /* text-safe accent (links, active cmd) */
+  /* CONTRACT: --ember is GRAPHICS ONLY (CI strokes ≥2.5px, ≥3:1 non-text).
+     --ember-ink is the ONLY token allowed to color TEXT or a GLYPH (≥4.5:1). */
+  --ember:        oklch(0.585 0.16 42);    /* error bars, ceremony CI, fills (non-text) */
+  --ember-ink:    oklch(0.475 0.145 40);   /* text-safe accent: links, active cmd, glyphs */
   --ember-tint:   color-mix(in oklch, var(--ember) 12%, transparent);
   --ember-faint:  color-mix(in oklch, var(--ember) 6%, transparent);
+
+  /* --- Drawn CI error-bar: one apparatus across all three instruments ----- */
+  --ci-stroke: 2.5;   /* px (non-scaling-stroke) — the signature error-bar weight */
+  --ci-cap:    2.5;   /* px end-cap stroke weight */
 
   /* --- Type families ----------------------------------------------------- */
   --font-sans: 'Instrument Sans', 'Instrument Sans Fallback', Arial, sans-serif;
   --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', 'Courier New', monospace;
 
   /* --- Type scale (fluid; dramatic contrast: ~80px display vs ~11px micro) */
-  --fs-display-xl: clamp(2.6rem, 1.15rem + 6vw, 5rem);
+  --fs-display-xl: clamp(2.5rem, 1.3rem + 5vw, 4.25rem);
   --fs-display-l:  clamp(1.95rem, 1.15rem + 3.35vw, 3.25rem);
   --fs-heading:    clamp(1.35rem, 1.12rem + 1.05vw, 1.85rem);
   --fs-subhead:    clamp(1.05rem, 0.99rem + 0.3vw, 1.2rem);

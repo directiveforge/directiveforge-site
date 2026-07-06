@@ -66,11 +66,16 @@ code, kbd, samp, .mono {
 }
 :focus:not(:focus-visible) { outline: none; }
 
-/* Skip link */
+/* The skip-link target: focusable so activating it MOVES keyboard focus into
+   main (not just scrolls). The programmatic focus ring is suppressed; the
+   skip-link itself keeps its focus-visible ring. */
+#main:focus { outline: none; }
+
+/* Skip link — animates transform (not `top`) to honor the layout-property lock */
 .skip-link {
   position: absolute;
   left: var(--s-3);
-  top: -3rem;
+  top: var(--s-3);
   z-index: 100;
   background: var(--ink);
   color: var(--paper);
@@ -78,9 +83,10 @@ code, kbd, samp, .mono {
   border-radius: var(--radius);
   font-size: var(--fs-mono-sm);
   font-family: var(--font-mono);
-  transition: top var(--dur-hover) var(--ease-hover);
+  transform: translateY(calc(-100% - var(--s-4)));
+  transition: transform var(--dur-hover) var(--ease-hover);
 }
-.skip-link:focus { top: var(--s-3); }
+.skip-link:focus { transform: none; }
 
 /* --- Layout utilities ----------------------------------------------------- */
 .wrap {

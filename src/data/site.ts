@@ -22,7 +22,9 @@ export const INSTALL_ONELINE =
 export const HERO_LINE =
   'An AI-workflow generator that publishes its own report card. It reads your codebase and forges a project-specific workflow — rules, skills, commands, agents, MCP config, memory — then measures the pieces it ships against a pre-registered harness and commits the raw scores, weak grades included.';
 // The verbatim hero line, split at its own sentence boundary (h1 = sentence 1).
-export const HERO_H1 = 'An AI-workflow generator that publishes its own report card.';
+// Non-breaking hyphen (U+2011) in "AI‑workflow" so text-wrap:balance can't split
+// the compound into a dangling "An AI-" line. Renders identically to a hyphen.
+export const HERO_H1 = 'An AI‑workflow generator that publishes its own report card.';
 export const HERO_LEAD =
   'It reads your codebase and forges a project-specific workflow — rules, skills, commands, agents, MCP config, memory — then measures the pieces it ships against a pre-registered harness and commits the raw scores, weak grades included.';
 

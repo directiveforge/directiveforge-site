@@ -38,9 +38,10 @@ const pLo = xOf(post.ci[0]), pHi = xOf(post.ci[1]);
     <span class="ceremony__num-n">n=30</span>
   </div>
 
-  <svg class="ceremony__plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-hidden="true">
+  <svg class="ceremony__plot" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+    <line class="c-axis" x1={padL} y1={axisY} x2={W - padR} y2={axisY} vector-effect="non-scaling-stroke" />
     {gl.map((g) => (
-      <line class="c-grid" x1={g.x} y1="20" x2={g.x} y2={axisY + 16} vector-effect="non-scaling-stroke" />
+      <line class="c-grid" x1={g.x} y1={axisY - 5} x2={g.x} y2={axisY + 5} vector-effect="non-scaling-stroke" />
     ))}
     {gl.map((g) => (
       <text class="c-axislabel" x={g.x} y={H - 4} text-anchor={g.v === 0 ? 'start' : g.v === 1 ? 'end' : 'middle'}>{g.v === 0 ? '0' : g.v === 1 ? '1.0' : '0.5'}</text>
@@ -84,7 +85,11 @@ const pLo = xOf(post.ci[0]), pHi = xOf(post.ci[1]);
   .ceremony {
     border: var(--hair) solid var(--rule-strong);
     border-radius: var(--radius);
-    background: var(--paper);
+    /* graph-paper ground: the structural metaphor, drawn marks sit ON it (matches the OG) */
+    background:
+      linear-gradient(to right, var(--grid-line) var(--hair), transparent var(--hair)) 0 0 / 2rem 2rem,
+      linear-gradient(to bottom, var(--grid-line) var(--hair), transparent var(--hair)) 0 0 / 2rem 2rem,
+      var(--paper);
     padding: var(--s-4);
   }
   .ceremony__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
@@ -121,13 +126,14 @@ const pLo = xOf(post.ci[0]), pHi = xOf(post.ci[1]);
   .ceremony__num-n { font-size: var(--fs-mono-sm); color: var(--ink-2); align-self: center; }
 
   .ceremony__plot { width: 100%; height: auto; display: block; margin: var(--s-3) 0 var(--s-2); overflow: visible; }
-  .c-grid { stroke: var(--grid-line); stroke-width: 1; }
-  .c-axislabel { font-family: var(--font-mono); font-size: 22px; fill: var(--ink-3); }
+  .c-axis { stroke: var(--rule); stroke-width: 1; }
+  .c-grid { stroke: var(--rule-strong); stroke-width: 1; }
+  .c-axislabel { font-family: var(--font-mono); font-size: 26px; fill: var(--ink-3); letter-spacing: -0.02em; }
   .c-base-ci { stroke: var(--ink-3); stroke-width: 1.5; }
   .c-base-dot { fill: var(--paper); stroke: var(--ink-3); stroke-width: 2; }
   .c-move { stroke: var(--ink-2); stroke-width: 1.5; }
   .c-arrowhead { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .c-post-ci { stroke: var(--ember); stroke-width: 3; }
+  .c-post-ci { stroke: var(--ember); stroke-width: var(--ci-stroke); }
   .c-post-dot { fill: var(--ink); }
 
   /* SVG transform boxes so scaleX/scale reference each element's own bbox */
