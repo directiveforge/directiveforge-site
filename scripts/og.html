@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: 'Instrument Sans';
+    src: url('file:///Users/samvel/Projects/directiveforge-site/public/fonts/instrument-sans-var.woff2') format('woff2-variations');
+    font-weight: 400 700; font-style: normal;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('file:///Users/samvel/Projects/directiveforge-site/public/fonts/jetbrains-mono-var.woff2') format('woff2-variations');
+    font-weight: 400 700; font-style: normal;
+  }
+  :root {
+    --paper: #FAFAF9; --ink: #14100D; --ink-2: #5C574F; --ink-3: #857F74;
+    --rule: #E7E4DE; --grid: #F1EEE8; --ember: #C2531F; --ember-ink: #A5431A;
+  }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  .og {
+    width: 1200px; height: 630px; background: var(--paper); color: var(--ink);
+    font-family: 'Instrument Sans', Arial, sans-serif; position: relative; overflow: hidden;
+    padding: 64px 72px;
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .og__top { display: flex; align-items: center; gap: 14px; }
+  .og__mark { display: block; }
+  .og__wm { font-weight: 600; font-size: 30px; letter-spacing: -0.02em; }
+  .og__badge {
+    margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 18px;
+    color: var(--ink-2); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 12px;
+  }
+  .og__mid { display: flex; align-items: center; gap: 56px; }
+  .og__headline { flex: 1; }
+  .og__h {
+    font-weight: 600; font-size: 76px; line-height: 1.02; letter-spacing: -0.035em; max-width: 12ch;
+  }
+  .og__sub {
+    margin-top: 22px; font-size: 24px; color: var(--ink-2); max-width: 30ch; line-height: 1.4;
+  }
+  .og__instrument {
+    width: 420px; flex: none; border: 1px solid #D9D5CE; border-radius: 8px; background: #FFFFFF;
+    padding: 28px 30px;
+  }
+  .og__grade { display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 22px; }
+  .og__grade b { color: var(--ember-ink); font-weight: 600; }
+  .og__grade s { color: var(--ink-3); }
+  .og__nums { margin-top: 14px; display: flex; align-items: baseline; gap: 14px; font-family: 'JetBrains Mono', monospace; }
+  .og__nums s { font-size: 34px; color: var(--ink-3); }
+  .og__nums .to { color: var(--ink-3); font-size: 24px; }
+  .og__nums b { font-size: 60px; font-weight: 600; letter-spacing: -0.02em; }
+  .og__ci-read { margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--ink-2); }
+  .og__plot { margin-top: 18px; display: block; }
+  .og__foot {
+    display: flex; align-items: center; gap: 18px; font-family: 'JetBrains Mono', monospace; font-size: 18px; color: var(--ink-2);
+  }
+  .og__cmd {
+    color: var(--ink); background: #F3F0EA; border: 1px solid var(--rule); border-radius: 6px; padding: 10px 16px;
+  }
+  .og__cmd .amp { color: var(--ink-3); }
+  .og__meta { margin-left: auto; color: var(--ink-3); }
+</style>
+</head>
+<body>
+  <div class="og">
+    <div class="og__top">
+      <svg class="og__mark" width="30" height="30" viewBox="0 0 24 24" fill="none">
+        <line x1="3" y1="12" x2="21" y2="12" stroke="#14100D" stroke-width="1.75" stroke-linecap="round"/>
+        <line x1="3" y1="7" x2="3" y2="17" stroke="#14100D" stroke-width="1.75" stroke-linecap="round"/>
+        <line x1="21" y1="7" x2="21" y2="17" stroke="#14100D" stroke-width="1.75" stroke-linecap="round"/>
+        <circle cx="15" cy="12" r="3.1" fill="#C2531F"/>
+      </svg>
+      <span class="og__wm">DirectiveForge</span>
+      <span class="og__badge">v0.20.0 · MIT</span>
+    </div>
+
+    <div class="og__mid">
+      <div class="og__headline">
+        <div class="og__h">Measured, not claimed.</div>
+        <div class="og__sub">An AI-workflow generator that publishes its own report card — F grades included.</div>
+      </div>
+
+      <div class="og__instrument">
+        <div class="og__grade"><span>decision pack</span> <s>F</s> <span>&rarr;</span> <b>B</b></div>
+        <div class="og__nums"><s>0.3333</s><span class="to">&rarr;</span><b>0.8333</b></div>
+        <div class="og__ci-read">Wilson 95% CI · n=30</div>
+        <svg class="og__plot" width="360" height="56" viewBox="0 0 360 56">
+          <!-- gridlines -->
+          <line x1="16" y1="8" x2="16" y2="40" stroke="#EDE9E3"/>
+          <line x1="188" y1="8" x2="188" y2="40" stroke="#EDE9E3"/>
+          <line x1="344" y1="8" x2="344" y2="40" stroke="#EDE9E3"/>
+          <text x="16" y="52" font-family="JetBrains Mono" font-size="11" fill="#857F74" text-anchor="start">0</text>
+          <text x="344" y="52" font-family="JetBrains Mono" font-size="11" fill="#857F74" text-anchor="end">1.0</text>
+          <!-- baseline CI (faint) at 0.3333 => x = 16 + .3333*328 = 125.3; CI .1923-.5122 -->
+          <line x1="79" y1="26" x2="184" y2="26" stroke="#857F74" stroke-width="1.5"/>
+          <line x1="79" y1="21" x2="79" y2="31" stroke="#857F74" stroke-width="1.5"/>
+          <line x1="184" y1="21" x2="184" y2="31" stroke="#857F74" stroke-width="1.5"/>
+          <circle cx="125" cy="26" r="5" fill="#FFFFFF" stroke="#857F74" stroke-width="2"/>
+          <!-- post CI (ember) at 0.8333 => x = 16 + .8333*328 = 289.3; CI .6644-.9266 -->
+          <line x1="234" y1="26" x2="320" y2="26" stroke="#C2531F" stroke-width="3"/>
+          <line x1="234" y1="20" x2="234" y2="32" stroke="#C2531F" stroke-width="3"/>
+          <line x1="320" y1="20" x2="320" y2="32" stroke="#C2531F" stroke-width="3"/>
+          <circle cx="289" cy="26" r="6" fill="#14100D"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="og__foot">
+      <span class="og__cmd">claude plugin install directiveforge</span>
+      <span class="og__meta">github.com/directiveforge/directiveforge</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+---
+import Logomark from './Logomark.astro';
+import CopyCommand from './CopyCommand.astro';
+import { REPO_URL, VERSION, INSTALL_LINES } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="wordmark" href="/" aria-label="DirectiveForge home">
+          <Logomark size={20} />
+          <span class="wordmark__text">DirectiveForge</span>
+        </a>
+        <p class="site-footer__thesis measure">
+          It states a number, then shows you the error bar. Nothing on the page is prettier than it is true.
+        </p>
+      </div>
+      <div class="site-footer__cta">
+        <CopyCommand lines={[...INSTALL_LINES]} label="Copy install command (footer)" />
+      </div>
+    </div>
+
+    <p class="site-footer__provenance measure">
+      This site is built from a fresh public snapshot; the private lab stays private, and the privacy transform
+      reproduces in one command. No trackers, no cookies, no fabricated social proof.
+    </p>
+
+    <div class="site-footer__meta">
+      <span class="mono">v{VERSION}</span>
+      <span class="site-footer__sep" aria-hidden="true">·</span>
+      <span class="mono">MIT License</span>
+      <span class="site-footer__sep" aria-hidden="true">·</span>
+      <a class="mono" href={REPO_URL} target="_blank" rel="noopener">github.com/directiveforge/directiveforge <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: var(--hair) solid var(--rule); padding-block: var(--s-8) var(--s-6); }
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+    align-items: start;
+  }
+  @media (min-width: 48rem) {
+    .site-footer__top { grid-template-columns: 1.1fr 1fr; gap: var(--s-7); }
+  }
+  .wordmark { display: inline-flex; align-items: center; gap: 0.5em; text-decoration: none; color: var(--ink); }
+  .wordmark__text { font-weight: 600; letter-spacing: -0.02em; font-size: 1.05rem; }
+  .site-footer__thesis { margin-top: var(--s-3); color: var(--ink-2); font-size: var(--fs-subhead); }
+  .site-footer__provenance { margin-top: var(--s-6); color: var(--ink-3); font-size: var(--fs-mono-sm); font-family: var(--font-mono); line-height: 1.6; }
+  .site-footer__meta {
+    margin-top: var(--s-4);
+    padding-top: var(--s-4);
+    border-top: var(--hair) solid var(--rule);
+    display: flex; align-items: center; gap: 0.6em; flex-wrap: wrap;
+    font-size: var(--fs-mono-sm); color: var(--ink-3);
+  }
+  .site-footer__meta a { color: var(--ink-2); text-decoration: none; }
+  .site-footer__meta a:hover { color: var(--ember-ink); }
+  .site-footer__sep { color: var(--rule-strong); }
+</style>

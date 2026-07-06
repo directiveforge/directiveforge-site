@@ -1,0 +1,49 @@
+---
+// Ledger archetype: hairline-ruled claim → evidence rows. One job, reused for
+// what-it-is / is-NOT / limitations / freshness. Left = claim (sans), right =
+// evidence (prose + optional ArtifactLink). No bullets-as-decoration.
+import ArtifactLink from './ArtifactLink.astro';
+
+export interface LedgerItem {
+  lead: string;
+  body?: string;
+  artifact?: { path: string; label: string };
+}
+interface Props { items: LedgerItem[]; class?: string; }
+const { items, class: cls } = Astro.props;
+---
+<dl class:list={['ledger', cls]}>
+  {items.map((it) => (
+    <div class="ledger__row">
+      <dt class="ledger__lead">{it.lead}</dt>
+      <dd class="ledger__body">
+        {it.body && <span class="ledger__text">{it.body}</span>}
+        {it.artifact && <span class="ledger__art"><ArtifactLink path={it.artifact.path} label={it.artifact.label} /></span>}
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .ledger { display: block; }
+  .ledger__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25em var(--s-5);
+    padding-block: var(--s-4);
+    border-top: var(--hair) solid var(--rule);
+  }
+  .ledger__row:last-child { border-bottom: var(--hair) solid var(--rule); }
+  @media (min-width: 44rem) {
+    .ledger__row { grid-template-columns: minmax(11rem, 15rem) 1fr; }
+  }
+  .ledger__lead {
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .ledger__body { color: var(--ink-2); }
+  .ledger__text { display: block; }
+  .ledger__art { display: inline-block; margin-top: var(--s-2); }
+</style>

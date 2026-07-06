@@ -1,0 +1,20 @@
+# DirectiveForge
+
+> An AI-workflow generator that publishes its own report card.
+
+- **Canonical URL:** https://directiveforge.com/
+- **Repository:** https://github.com/directiveforge/directiveforge
+- **Version:** 0.20.0
+- **License:** MIT
+
+## Install
+
+```
+claude plugin marketplace add directiveforge/directiveforge && claude plugin install directiveforge
+```
+
+## What it is
+
+- An AI-workflow generator with a pre-registered proof harness.
+- 22 measured skills across decision, naming, and design packs.
+- Publishes raw scores — including F grades and a regression — rather than claiming quality.

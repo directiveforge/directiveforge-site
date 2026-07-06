@@ -1,0 +1,130 @@
+---
+// The install / quickstart command, copyable. Primary conversion surface.
+// Displays lines verbatim; copies exactly what's shown (WYSIWYG). Keyboard
+// operable; announces "Copied" to a visually-hidden aria-live region.
+interface Props {
+  lines: string[];
+  active?: boolean;   // accent caret on the primary CTA
+  label?: string;     // accessible label for the copy button
+}
+const { lines, active = false, label = 'Copy install command' } = Astro.props;
+const payload = lines.join('\n');
+---
+
+<div class:list={['copy-cmd', { 'is-active': active }]}>
+  <div class="copy-cmd__code">
+    {lines.map((line) => (
+      <div class="copy-cmd__line">
+        <span class="copy-cmd__prompt" aria-hidden="true">$</span>
+        <code>{line}</code>
+      </div>
+    ))}
+  </div>
+  <button type="button" class="copy-cmd__btn" data-copy={payload} aria-label={label}>
+    <span class="copy-cmd__btn-label" data-copy-idle>Copy</span>
+    <span class="copy-cmd__btn-label" data-copy-done hidden>Copied ✓</span>
+  </button>
+  <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+</div>
+
+<style>
+  .copy-cmd {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: var(--s-3);
+    border: var(--hair) solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--paper);
+    padding: var(--s-3) var(--s-3) var(--s-3) 0;
+    overflow-x: auto;
+  }
+  .copy-cmd.is-active { border-color: color-mix(in oklch, var(--ember) 55%, var(--rule-strong)); }
+
+  .copy-cmd__code {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+    padding-left: var(--s-3);
+    min-width: 0;
+  }
+  .copy-cmd__line { display: flex; align-items: baseline; gap: 0.6em; white-space: nowrap; }
+  .copy-cmd__prompt {
+    color: var(--ink-3);
+    user-select: none;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+  }
+  .copy-cmd.is-active .copy-cmd__prompt { color: var(--ember-ink); }
+  .copy-cmd__code code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .copy-cmd__btn {
+    flex: none;
+    align-self: center;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono-sm);
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    background: transparent;
+    border: var(--hair) solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.5em 0.9em;
+    cursor: pointer;
+    min-height: 44px;
+    transition:
+      border-color var(--dur-hover) var(--ease-hover),
+      color var(--dur-hover) var(--ease-hover),
+      background-color var(--dur-hover) var(--ease-hover);
+  }
+  .copy-cmd__btn:hover { border-color: var(--ember-ink); color: var(--ember-ink); }
+  .copy-cmd__btn[data-copied] { color: var(--ember-ink); border-color: var(--ember-ink); }
+  .copy-cmd__btn-label[hidden] { display: none; }
+</style>
+
+<script>
+  function initCopyButtons() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.copy-cmd__btn[data-copy]');
+    buttons.forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      const idle = btn.querySelector<HTMLElement>('[data-copy-idle]');
+      const done = btn.querySelector<HTMLElement>('[data-copy-done]');
+      const status = btn.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+      let timer: number | undefined;
+
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy ?? '';
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch { /* ignore */ }
+          ta.remove();
+        }
+        btn.setAttribute('data-copied', '');
+        if (idle) idle.hidden = true;
+        if (done) done.hidden = false;
+        if (status) status.textContent = 'Copied to clipboard';
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          btn.removeAttribute('data-copied');
+          if (idle) idle.hidden = false;
+          if (done) done.hidden = true;
+          if (status) status.textContent = '';
+        }, 2000);
+      });
+    });
+  }
+  initCopyButtons();
+  document.addEventListener('astro:page-load', initCopyButtons);
+</script>

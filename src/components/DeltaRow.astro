@@ -1,0 +1,206 @@
+---
+// The signature instrument: a before→after measurement plot that DRAWS the
+// confidence interval as a real error-bar object. Two kinds:
+//  - score: a 0–1 measurement track; baseline + post-fix markers, arrow of
+//    movement, and Wilson 95% CIs drawn as error bars (non-overlap is the argument).
+//  - count: a defect tally that collapses toward zero (length-as-argument).
+// Direction is NEVER color-coded: ▲ improvement / ▼ regression|removed carries it.
+import type { DeltaRowData } from '../data/site';
+import ArtifactLink from './ArtifactLink.astro';
+
+interface Props {
+  row: DeltaRowData;
+  /** shared max for count bars, so lengths are comparable across rows */
+  countMax?: number;
+  ceremony?: boolean; // the hero row animates once (P5 wires the motion)
+  showAxis?: boolean; // render the 0 / 0.5 / 1.0 scale (first row of a group only)
+}
+const { row, countMax = 13, ceremony = false, showAxis = false } = Astro.props;
+
+// ---- plot geometry (viewBox units; strokes use non-scaling-stroke) ----------
+const W = 1000, H = 60, padL = 34, padR = 34, axisY = 30;
+const xOf = (v: number) => padL + v * (W - padL - padR);
+
+const isScore = row.kind === 'score';
+const down = isScore && row.direction === 'down';
+const dirLabel = !isScore ? 'removed' : down ? 'regression' : 'improvement';
+const dirGlyph = !isScore ? '▼' : down ? '▼' : '▲';
+
+// score geometry
+let s: null | {
+  bx: number; px: number;
+  baseCI?: { lo: number; hi: number };
+  postCI?: { lo: number; hi: number };
+} = null;
+if (row.kind === 'score') {
+  s = {
+    bx: xOf(row.baseline.value),
+    px: xOf(row.postfix.value),
+    baseCI: row.baseline.ci ? { lo: xOf(row.baseline.ci[0]), hi: xOf(row.baseline.ci[1]) } : undefined,
+    postCI: row.postfix.ci ? { lo: xOf(row.postfix.ci[0]), hi: xOf(row.postfix.ci[1]) } : undefined,
+  };
+}
+// count geometry
+let c: null | { bw: number } = null;
+if (row.kind === 'count') {
+  c = { bw: (row.baseline.value / countMax) * (W - padL - padR) };
+}
+const gl = [0, 0.5, 1].map((v) => ({ v, x: xOf(v) }));
+---
+
+<div class:list={['delta-row', { 'delta-row--down': down, 'delta-row--ceremony': ceremony }]}>
+  <div class="delta-row__head">
+    <div class="delta-row__id">
+      <span class="delta-row__skill mono">{row.skill}</span>
+      <span class="delta-row__metric">{row.metric}</span>
+    </div>
+    <span class:list={['delta-chip', { 'delta-chip--down': down }]}>
+      <span class="delta-chip__glyph" aria-hidden="true">{dirGlyph}</span>{dirLabel}
+    </span>
+  </div>
+
+  <svg class="delta-plot" viewBox={`0 0 ${W} ${H}`} role="img"
+    aria-label={`${row.skill} ${row.metric}: ${row.baseline.display} to ${row.postfix.display}, ${dirLabel}`}>
+    <!-- gridlines -->
+    {gl.map((g) => (
+      <line class="delta-grid" x1={g.x} y1="10" x2={g.x} y2={axisY + 12} vector-effect="non-scaling-stroke" />
+    ))}
+    {showAxis && gl.map((g) => (
+      <text class="delta-axislabel" x={g.x} y={H - 3} text-anchor={g.v === 0 ? 'start' : g.v === 1 ? 'end' : 'middle'}>{g.v === 0 ? '0' : g.v === 1 ? '1.0' : '0.5'}</text>
+    ))}
+
+    {isScore && s && (
+      <>
+        <!-- movement arrow above the axis -->
+        <line class="delta-move" x1={s.bx} y1="16" x2={s.px} y2="16" marker-end="url(#dfArrow)" vector-effect="non-scaling-stroke" />
+        <!-- baseline CI (faint) -->
+        {s.baseCI && (
+          <g class="delta-ci delta-ci--base">
+            <line x1={s.baseCI.lo} y1={axisY} x2={s.baseCI.hi} y2={axisY} vector-effect="non-scaling-stroke" />
+            <line x1={s.baseCI.lo} y1={axisY - 5} x2={s.baseCI.lo} y2={axisY + 5} vector-effect="non-scaling-stroke" />
+            <line x1={s.baseCI.hi} y1={axisY - 5} x2={s.baseCI.hi} y2={axisY + 5} vector-effect="non-scaling-stroke" />
+          </g>
+        )}
+        <!-- post-fix CI (ember, the drawn error bar) -->
+        {s.postCI && (
+          <g class="delta-ci delta-ci--post" data-ci>
+            <line x1={s.postCI.lo} y1={axisY} x2={s.postCI.hi} y2={axisY} vector-effect="non-scaling-stroke" />
+            <line x1={s.postCI.lo} y1={axisY - 6} x2={s.postCI.lo} y2={axisY + 6} vector-effect="non-scaling-stroke" />
+            <line x1={s.postCI.hi} y1={axisY - 6} x2={s.postCI.hi} y2={axisY + 6} vector-effect="non-scaling-stroke" />
+          </g>
+        )}
+        <!-- baseline marker (hollow, dim) -->
+        <circle class="delta-dot delta-dot--base" cx={s.bx} cy={axisY} r="5" vector-effect="non-scaling-stroke" />
+        <!-- post-fix marker (filled) -->
+        <circle class="delta-dot delta-dot--post" cx={s.px} cy={axisY} r="5.5" data-post />
+      </>
+    )}
+
+    {!isScore && c && (
+      <>
+        <line class="delta-tally-base" x1={padL} y1={axisY} x2={padL + c.bw} y2={axisY} vector-effect="non-scaling-stroke" />
+        <line class="delta-move" x1={padL + c.bw} y1="16" x2={padL} y2="16" marker-end="url(#dfArrow)" vector-effect="non-scaling-stroke" />
+        <circle class="delta-dot delta-dot--zero" cx={padL} cy={axisY} r="5.5" />
+      </>
+    )}
+
+    <defs>
+      <marker id="dfArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L9,5 L0,9" class="delta-arrowhead" />
+      </marker>
+    </defs>
+  </svg>
+
+  <div class="delta-row__foot">
+    <div class="delta-nums mono">
+      <span class="delta-nums__base">{row.baseline.display}</span>
+      <span class="delta-nums__to" aria-hidden="true">→</span>
+      <span class="delta-nums__post">{row.postfix.display}</span>
+      {row.kind === 'score' && row.postfix.ci && (
+        <span class="delta-nums__ci">&nbsp;[{row.postfix.ciDisplay![0]},&nbsp;{row.postfix.ciDisplay![1]}]{row.postfix.n ? ` n=${row.postfix.n}` : ''}</span>
+      )}
+    </div>
+    <ArtifactLink path={row.artifact.path} label={row.artifact.label} />
+  </div>
+  <p class="delta-note">{row.note}</p>
+</div>
+
+<style>
+  .delta-row {
+    padding-block: var(--s-4);
+    border-top: var(--hair) solid var(--rule);
+  }
+  .delta-row__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .delta-row__id { display: flex; align-items: baseline; gap: 0.6em; flex-wrap: wrap; }
+  .delta-row__skill {
+    font-size: var(--fs-mono-sm);
+    color: var(--ink);
+    background: var(--paper-sunk);
+    border: var(--hair) solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 0.1em 0.45em;
+  }
+  .delta-row__metric { font-size: var(--fs-subhead); color: var(--ink-2); }
+
+  .delta-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .delta-chip__glyph { color: var(--ink); font-size: 0.9em; }
+
+  .delta-plot { width: 100%; height: auto; display: block; margin: var(--s-3) 0 var(--s-2); overflow: visible; }
+
+  .delta-grid { stroke: var(--grid-line); stroke-width: 1; }
+  .delta-axislabel {
+    font-family: var(--font-mono);
+    font-size: 13px;   /* viewBox units → ~14px on screen at wide width */
+    fill: var(--ink-3);
+    letter-spacing: -0.02em;
+  }
+  .delta-move { stroke: var(--ink-2); stroke-width: 1.5; }
+  .delta-arrowhead { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .delta-ci--base line { stroke: var(--ink-3); stroke-width: 1.5; }
+  .delta-ci--post line { stroke: var(--ember); stroke-width: 2.5; }
+
+  .delta-dot--base { fill: var(--paper); stroke: var(--ink-3); stroke-width: 2; }
+  .delta-dot--post { fill: var(--ink); }
+  .delta-dot--zero { fill: var(--ink); }
+  .delta-tally-base { stroke: var(--ink-3); stroke-width: 6; stroke-linecap: round; }
+
+  .delta-row__foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-3);
+    flex-wrap: wrap;
+  }
+  .delta-nums { font-size: var(--fs-mono); display: flex; align-items: baseline; gap: 0.5em; flex-wrap: wrap; }
+  .delta-nums__base { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--rule-strong); }
+  .delta-nums__to { color: var(--ink-3); }
+  .delta-nums__post { color: var(--ink); font-weight: 600; }
+  .delta-nums__ci { color: var(--ink-2); font-size: var(--fs-mono-sm); white-space: nowrap; }
+
+  .delta-note {
+    margin-top: var(--s-2);
+    font-size: var(--fs-mono-sm);
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+
+  @media (max-width: 34rem) {
+    .delta-row__head { flex-direction: column; gap: 0.3em; }
+  }
+</style>

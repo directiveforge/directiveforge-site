@@ -1,0 +1,77 @@
+---
+// A single measured value that DRAWS its 95% CI as an error-bar object.
+// The emblem of the method: "this is what every number on the page looks like."
+import ArtifactLink from './ArtifactLink.astro';
+
+interface Props {
+  value: string;
+  numeric: number;
+  ci?: [number, number];
+  ciDisplay?: [string, string];
+  n?: number;
+  method?: string;
+  label: string;
+  artifact?: { path: string; label: string };
+}
+const { value, numeric, ci, ciDisplay, n, method, label, artifact } = Astro.props;
+
+const W = 1000, H = 44, padL = 30, padR = 30, axisY = 22;
+const xOf = (v: number) => padL + v * (W - padL - padR);
+const gl = [0, 0.5, 1].map((v) => ({ v, x: xOf(v) }));
+const px = xOf(numeric);
+const lo = ci ? xOf(ci[0]) : null;
+const hi = ci ? xOf(ci[1]) : null;
+---
+
+<figure class="stat">
+  <figcaption class="stat__label kicker">{label}</figcaption>
+  <div class="stat__value mono">{value}</div>
+  <svg class="stat__plot" viewBox={`0 0 ${W} ${H}`} role="img"
+    aria-label={`${label}: ${value}${ci ? `, 95% CI ${ciDisplay?.[0]} to ${ciDisplay?.[1]}` : ''}${n ? `, n=${n}` : ''}`}>
+    {gl.map((g) => (
+      <line class="stat__grid" x1={g.x} y1="6" x2={g.x} y2={axisY + 8} vector-effect="non-scaling-stroke" />
+    ))}
+    {gl.map((g) => (
+      <text class="stat__axislabel" x={g.x} y={H - 2} text-anchor={g.v === 0 ? 'start' : g.v === 1 ? 'end' : 'middle'}>{g.v === 0 ? '0' : g.v === 1 ? '1.0' : '0.5'}</text>
+    ))}
+    {ci && lo !== null && hi !== null && (
+      <g class="stat__ci">
+        <line x1={lo} y1={axisY} x2={hi} y2={axisY} vector-effect="non-scaling-stroke" />
+        <line x1={lo} y1={axisY - 6} x2={lo} y2={axisY + 6} vector-effect="non-scaling-stroke" />
+        <line x1={hi} y1={axisY - 6} x2={hi} y2={axisY + 6} vector-effect="non-scaling-stroke" />
+      </g>
+    )}
+    <circle class="stat__dot" cx={px} cy={axisY} r="5.5" />
+  </svg>
+  <div class="stat__foot">
+    {ci && (
+      <span class="stat__ci-read mono">[{ciDisplay?.[0]},&nbsp;{ciDisplay?.[1]}]{n ? ` · n=${n}` : ''}{method ? ` · ${method}` : ''}</span>
+    )}
+    {artifact && <ArtifactLink path={artifact.path} label={artifact.label} />}
+  </div>
+</figure>
+
+<style>
+  .stat {
+    border: var(--hair) solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--paper);
+    padding: var(--s-4);
+  }
+  .stat__label { display: block; margin-bottom: var(--s-2); }
+  .stat__value {
+    font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat__plot { width: 100%; height: auto; display: block; margin: var(--s-3) 0 var(--s-2); overflow: visible; }
+  .stat__grid { stroke: var(--grid-line); stroke-width: 1; }
+  .stat__axislabel { font-family: var(--font-mono); font-size: 20px; fill: var(--ink-3); }
+  .stat__ci line { stroke: var(--ember); stroke-width: 2.5; }
+  .stat__dot { fill: var(--ink); }
+  .stat__foot { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+  .stat__ci-read { font-size: var(--fs-mono-sm); color: var(--ink-2); }
+</style>

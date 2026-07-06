@@ -1,0 +1,204 @@
+---
+// The ONE ceremony — "the re-measure" (hero instrument).
+// Truthful emblem: inversion · activation repeatability, the decision pack's
+// F→B move, with REAL non-overlapping Wilson 95% CIs (so the drawn error bar
+// is honest — trigger-F1 rows carry no CI, this metric does).
+// Renders the correct FINAL state statically; P5 adds a once-only reveal that
+// strikes the baseline and draws the ember CI in. Reduced-motion → final state.
+import ArtifactLink from './ArtifactLink.astro';
+
+const base = { value: 0.3333, display: '0.3333', ci: [0.1923, 0.5122] as const, ciD: ['0.1923', '0.5122'] as const };
+const post = { value: 0.8333, display: '0.8333', ci: [0.6644, 0.9266] as const, ciD: ['0.6644', '0.9266'] as const };
+
+const W = 1000, H = 96, padL = 40, padR = 40, axisY = 58;
+const xOf = (v: number) => padL + v * (W - padL - padR);
+const gl = [0, 0.5, 1].map((v) => ({ v, x: xOf(v) }));
+const bx = xOf(base.value), px = xOf(post.value);
+const bLo = xOf(base.ci[0]), bHi = xOf(base.ci[1]);
+const pLo = xOf(post.ci[0]), pHi = xOf(post.ci[1]);
+---
+
+<figure class="ceremony" data-ceremony aria-label="Re-measure: inversion activation repeatability moved from 0.3333 (grade F) to 0.8333 (grade B band), Wilson 95% CIs, n=30.">
+  <div class="ceremony__head">
+    <span class="ceremony__id mono">inversion · activation repeatability</span>
+    <span class="ceremony__grade" aria-hidden="true">
+      <span class="ceremony__grade-from" data-grade-from>F</span>
+      <span class="ceremony__grade-arrow">→</span>
+      <span class="ceremony__grade-to" data-grade-to>B</span>
+    </span>
+  </div>
+
+  <div class="ceremony__nums mono">
+    <span class="ceremony__num-base" data-num-base>
+      <span class="ceremony__num-base-text">{base.display}</span>
+      <span class="ceremony__strike" aria-hidden="true"></span>
+    </span>
+    <span class="ceremony__num-arrow" aria-hidden="true">→</span>
+    <span class="ceremony__num-post" data-num-post>{post.display}</span>
+    <span class="ceremony__num-n">n=30</span>
+  </div>
+
+  <svg class="ceremony__plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-hidden="true">
+    {gl.map((g) => (
+      <line class="c-grid" x1={g.x} y1="20" x2={g.x} y2={axisY + 16} vector-effect="non-scaling-stroke" />
+    ))}
+    {gl.map((g) => (
+      <text class="c-axislabel" x={g.x} y={H - 4} text-anchor={g.v === 0 ? 'start' : g.v === 1 ? 'end' : 'middle'}>{g.v === 0 ? '0' : g.v === 1 ? '1.0' : '0.5'}</text>
+    ))}
+
+    <!-- baseline CI (faint) + hollow marker -->
+    <g class="c-base" data-base>
+      <line class="c-base-ci" x1={bLo} y1={axisY} x2={bHi} y2={axisY} vector-effect="non-scaling-stroke" />
+      <line class="c-base-ci" x1={bLo} y1={axisY - 6} x2={bLo} y2={axisY + 6} vector-effect="non-scaling-stroke" />
+      <line class="c-base-ci" x1={bHi} y1={axisY - 6} x2={bHi} y2={axisY + 6} vector-effect="non-scaling-stroke" />
+      <circle class="c-base-dot" cx={bx} cy={axisY} r="6" vector-effect="non-scaling-stroke" />
+    </g>
+
+    <!-- movement arrow -->
+    <line class="c-move" x1={bx} y1="34" x2={px} y2="34" marker-end="url(#cArrow)" vector-effect="non-scaling-stroke" data-move />
+
+    <!-- post-fix ember CI (the drawn error bar) + filled marker -->
+    <g class="c-post" data-post-ci>
+      <g class="c-post-ci-draw" data-draw>
+        <line class="c-post-ci" x1={pLo} y1={axisY} x2={pHi} y2={axisY} vector-effect="non-scaling-stroke" />
+        <line class="c-post-ci" x1={pLo} y1={axisY - 7} x2={pLo} y2={axisY + 7} vector-effect="non-scaling-stroke" />
+        <line class="c-post-ci" x1={pHi} y1={axisY - 7} x2={pHi} y2={axisY + 7} vector-effect="non-scaling-stroke" />
+      </g>
+      <circle class="c-post-dot" cx={px} cy={axisY} r="6.5" data-post-dot />
+    </g>
+
+    <defs>
+      <marker id="cArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,1 L9,5 L0,9" class="c-arrowhead" />
+      </marker>
+    </defs>
+  </svg>
+
+  <figcaption class="ceremony__foot">
+    <span class="mono ceremony__meta">Wilson 95% CI · decision pack F → B band · CIs do not overlap</span>
+    <ArtifactLink path="harness/results/2026-07-03-delta/l1/decision/scorecard.md" label="l1/decision/scorecard.md" />
+  </figcaption>
+</figure>
+
+<style>
+  .ceremony {
+    border: var(--hair) solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--paper);
+    padding: var(--s-4);
+  }
+  .ceremony__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+  .ceremony__id { font-size: var(--fs-mono-sm); color: var(--ink-2); }
+  .ceremony__grade { display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--font-mono); font-weight: 600; }
+  .ceremony__grade-from { color: var(--ink-3); }
+  .ceremony__grade-arrow { color: var(--ink-3); }
+  .ceremony__grade-to { color: var(--ember-ink); }
+
+  .ceremony__nums { display: flex; align-items: baseline; gap: 0.55em; margin-top: var(--s-3); flex-wrap: wrap; }
+  .ceremony__num-base {
+    position: relative;
+    display: inline-block;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+  }
+  .ceremony__num-base-text { color: var(--ink-3); transition: color var(--dur-reveal) var(--ease-out); }
+  .ceremony__strike {
+    position: absolute;
+    left: -0.04em; right: -0.04em;
+    top: 52%;
+    height: 2px;
+    background: color-mix(in oklch, var(--ink-3) 70%, transparent);
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  .ceremony__num-arrow { color: var(--ink-3); font-size: 1.3rem; }
+  .ceremony__num-post {
+    font-size: clamp(2.2rem, 1.5rem + 3vw, 3.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .ceremony__num-n { font-size: var(--fs-mono-sm); color: var(--ink-2); align-self: center; }
+
+  .ceremony__plot { width: 100%; height: auto; display: block; margin: var(--s-3) 0 var(--s-2); overflow: visible; }
+  .c-grid { stroke: var(--grid-line); stroke-width: 1; }
+  .c-axislabel { font-family: var(--font-mono); font-size: 22px; fill: var(--ink-3); }
+  .c-base-ci { stroke: var(--ink-3); stroke-width: 1.5; }
+  .c-base-dot { fill: var(--paper); stroke: var(--ink-3); stroke-width: 2; }
+  .c-move { stroke: var(--ink-2); stroke-width: 1.5; }
+  .c-arrowhead { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .c-post-ci { stroke: var(--ember); stroke-width: 3; }
+  .c-post-dot { fill: var(--ink); }
+
+  /* SVG transform boxes so scaleX/scale reference each element's own bbox */
+  .c-post-ci-draw { transform-box: fill-box; transform-origin: left center; }
+  .c-post-dot { transform-box: fill-box; transform-origin: center; }
+  .c-move { transform-box: fill-box; transform-origin: left center; }
+
+  /* --- The ONE ceremony: armed (pre) state only under .js ----------------- */
+  .js .ceremony:not(.is-measured) .ceremony__num-post { opacity: 0; transform: translateY(6px); }
+  .js .ceremony:not(.is-measured) .ceremony__num-base-text { color: var(--ink); }
+  .js .ceremony:not(.is-measured) .ceremony__strike { transform: scaleX(0); }
+  .js .ceremony:not(.is-measured) .c-post-ci-draw { transform: scaleX(0); }
+  .js .ceremony:not(.is-measured) .c-post-dot { transform: scale(0); }
+  .js .ceremony:not(.is-measured) .c-move { transform: scaleX(0); }
+  .js .ceremony:not(.is-measured) .ceremony__grade-to,
+  .js .ceremony:not(.is-measured) .ceremony__grade-arrow { opacity: 0; }
+
+  /* Choreographed transitions to the final (measured) state */
+  .ceremony__strike { transition: transform 260ms var(--ease-out); }
+  .ceremony__num-base-text { transition: color 260ms var(--ease-out); }
+  .c-move { transition: transform 300ms var(--ease-out) 120ms; }
+  .ceremony__num-post { transition: opacity 320ms var(--ease-out) 260ms, transform 320ms var(--ease-out) 260ms; }
+  .c-post-ci-draw { transition: transform 420ms var(--ease-out) 320ms; }
+  .c-post-dot { transition: transform 300ms var(--ease-out) 300ms; }
+  .ceremony__grade-to, .ceremony__grade-arrow { transition: opacity 240ms var(--ease-out) 520ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ceremony__num-post, .ceremony__strike, .c-post-ci-draw, .c-post-dot, .c-move,
+    .ceremony__grade-to, .ceremony__grade-arrow, .ceremony__num-base-text {
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+    .js .ceremony:not(.is-measured) .ceremony__num-base-text { color: var(--ink-3); }
+  }
+
+  .ceremony__foot { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-2); }
+  .ceremony__meta { font-size: var(--fs-mono-sm); color: var(--ink-2); }
+
+  @media (max-width: 34rem) {
+    .ceremony__head { flex-direction: column; align-items: flex-start; gap: 0.3em; }
+  }
+</style>
+
+<script>
+  // Fire the re-measure once, on scroll-into-view. Reduced-motion or no
+  // IntersectionObserver → jump straight to the final (measured) state.
+  function armCeremony() {
+    const nodes = document.querySelectorAll<HTMLElement>('[data-ceremony]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    nodes.forEach((node) => {
+      if (node.dataset.armed) return;
+      node.dataset.armed = '1';
+      if (reduce || !('IntersectionObserver' in window)) {
+        node.classList.add('is-measured');
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-measured');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      io.observe(node);
+    });
+  }
+  armCeremony();
+  document.addEventListener('astro:page-load', armCeremony);
+</script>

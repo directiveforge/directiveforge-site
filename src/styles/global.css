@@ -85,7 +85,12 @@ code, kbd, samp, .mono {
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+.wrap--text { max-width: calc(var(--w-text) + var(--gutter) * 2); }
 .measure { max-width: var(--w-text); }
+
+/* Section rhythm */
+.section { padding-block: var(--section-y); }
+.section + .section { padding-top: 0; }
 
 .kicker {
   font-family: var(--font-mono);
@@ -108,7 +113,8 @@ code, kbd, samp, .mono {
 .hair-b { border-bottom: var(--hair) solid var(--rule); }
 
 /* --- Reveal (micro-motion; JS adds .is-in) -------------------------------- */
-.reveal {
+/* Gated on .js so a no-JS render shows everything (progressive enhancement). */
+.js .reveal {
   opacity: 0;
   transform: translateY(10px);
   transition:
@@ -116,11 +122,20 @@ code, kbd, samp, .mono {
     transform var(--dur-reveal) var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
-.reveal.is-in { opacity: 1; transform: none; }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* Ordered stagger — motion mirrors reading order, top first (§ motion) */
+[data-stagger] > *:nth-child(1) { --reveal-delay: 0ms; }
+[data-stagger] > *:nth-child(2) { --reveal-delay: 50ms; }
+[data-stagger] > *:nth-child(3) { --reveal-delay: 100ms; }
+[data-stagger] > *:nth-child(4) { --reveal-delay: 150ms; }
+[data-stagger] > *:nth-child(5) { --reveal-delay: 200ms; }
+[data-stagger] > *:nth-child(6) { --reveal-delay: 250ms; }
+[data-stagger] > *:nth-child(n+7) { --reveal-delay: 300ms; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal, .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;

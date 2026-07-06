@@ -1,0 +1,42 @@
+---
+// A monospace repo path that links to its committed GitHub blob.
+// Signals "check it yourself" — the skeptic's affordance.
+import { BLOB } from '../data/site';
+
+interface Props {
+  path: string;
+  label?: string;
+  class?: string;
+}
+const { path, label, class: cls } = Astro.props;
+const href = BLOB + path;
+const text = label ?? path;
+---
+
+<a class:list={['artifact-link', 'mono', cls]} href={href} target="_blank" rel="noopener">
+  <span class="artifact-path">{text}</span><span class="artifact-arrow" aria-hidden="true">↗</span>
+</a>
+
+<style>
+  .artifact-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.28em;
+    font-size: var(--fs-mono-sm);
+    color: var(--ink-2);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: color var(--dur-hover) var(--ease-hover);
+  }
+  .artifact-path {
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--dur-hover) var(--ease-hover);
+  }
+  .artifact-arrow { font-size: 0.85em; color: var(--ink-3); transition: color var(--dur-hover) var(--ease-hover); }
+  .artifact-link:hover { color: var(--ember-ink); }
+  .artifact-link:hover .artifact-path { text-decoration-color: var(--ember-ink); }
+  .artifact-link:hover .artifact-arrow { color: var(--ember-ink); }
+</style>

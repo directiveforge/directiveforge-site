@@ -1,0 +1,21 @@
+---
+// The logomark IS the concept: a drawn error bar (line + end-caps) with the
+// measured point sitting on it in ember. Recognizable at 200px; ownable.
+interface Props { size?: number; class?: string; title?: string; }
+const { size = 22, class: cls, title } = Astro.props;
+---
+<svg
+  class:list={['logomark', cls]}
+  width={size} height={size} viewBox="0 0 24 24"
+  fill="none" role={title ? 'img' : 'presentation'} aria-label={title} aria-hidden={title ? undefined : 'true'}
+>
+  <line x1="3" y1="12" x2="21" y2="12" class="lm-bar" />
+  <line x1="3" y1="7" x2="3" y2="17" class="lm-cap" />
+  <line x1="21" y1="7" x2="21" y2="17" class="lm-cap" />
+  <circle cx="15" cy="12" r="3.1" class="lm-dot" />
+  <style>
+    .logomark { display: block; }
+    .lm-bar, .lm-cap { stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; }
+    .lm-dot { fill: var(--ember); }
+  </style>
+</svg>

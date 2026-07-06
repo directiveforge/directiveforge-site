@@ -1,0 +1,36 @@
+---
+import Logomark from './Logomark.astro';
+import { REPO_URL, VERSION } from '../data/site';
+---
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="/" aria-label="DirectiveForge home">
+      <Logomark size={22} />
+      <span class="wordmark__text">DirectiveForge</span>
+    </a>
+    <nav class="site-header__nav" aria-label="Primary">
+      <span class="site-header__meta mono">v{VERSION} · MIT</span>
+      <a class="site-header__link mono" href={REPO_URL} target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: var(--hair) solid var(--rule); }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    padding-block: var(--s-3);
+  }
+  .wordmark { display: inline-flex; align-items: center; gap: 0.5em; text-decoration: none; color: var(--ink); }
+  .wordmark__text { font-weight: 600; letter-spacing: -0.02em; font-size: 1.05rem; }
+  .site-header__nav { display: flex; align-items: center; gap: var(--s-4); }
+  .site-header__meta { font-size: var(--fs-mono-sm); color: var(--ink-3); }
+  .site-header__link { font-size: var(--fs-mono-sm); color: var(--ink-2); text-decoration: none; }
+  .site-header__link:hover { color: var(--ember-ink); }
+  @media (max-width: 30rem) {
+    .site-header__meta { display: none; }
+  }
+</style>

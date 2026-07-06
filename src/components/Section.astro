@@ -1,0 +1,24 @@
+---
+// Archetype wrapper. One of the five closed archetypes (§4). Owns section
+// rhythm + inner width; passes a stagger hook to its content.
+interface Props {
+  variant: 'statement' | 'instrument' | 'ledger' | 'steps' | 'disclosure';
+  id?: string;
+  wide?: boolean;       // instruments may use the wide column
+  stagger?: boolean;
+  class?: string;
+  labelledby?: string;
+}
+const { variant, id, wide = false, stagger = false, class: cls, labelledby } = Astro.props;
+---
+
+<section
+  class:list={['section', `section--${variant}`, cls]}
+  id={id}
+  data-variant={variant}
+  aria-labelledby={labelledby}
+>
+  <div class:list={['wrap', { 'wrap--text': !wide }]} {...(stagger ? { 'data-stagger': true } : {})}>
+    <slot />
+  </div>
+</section>
