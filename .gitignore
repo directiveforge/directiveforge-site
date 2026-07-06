@@ -1,0 +1,21 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+*.log
+
+# environment
+.env
+.env.production
+.DS_Store
+
+# vercel
+.vercel/
+
+# measurement scratch (committed reports live at repo root, not here)
+.lighthouse-tmp/

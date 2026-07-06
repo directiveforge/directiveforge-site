@@ -1,0 +1,137 @@
+/* ============================================================================
+   Global base — minimal reset + element defaults + shared utilities.
+   Everything reads the tokens in tokens.css. No framework.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink);
+  background: var(--paper);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+/* Typographic detailing (KB-08 §6) */
+h1, h2, h3 {
+  text-wrap: balance;
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--lh-heading);
+  font-weight: 600;
+}
+p { text-wrap: pretty; }
+
+a {
+  color: var(--ember-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in oklch, var(--ember-ink) 45%, transparent);
+  transition: text-decoration-color var(--dur-hover) var(--ease-hover);
+}
+a:hover { text-decoration-color: var(--ember-ink); }
+
+img, svg { display: block; max-width: 100%; }
+
+/* Numbers & code speak in the mono instrument voice, always tabular */
+code, kbd, samp, .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'zero' 1;
+}
+
+::selection { background: var(--ember-tint); }
+
+/* Focus — one designed ring, never the browser default outline */
+:focus-visible {
+  outline: 2px solid var(--ember-ink);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: var(--s-3);
+  top: -3rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--radius);
+  font-size: var(--fs-mono-sm);
+  font-family: var(--font-mono);
+  transition: top var(--dur-hover) var(--ease-hover);
+}
+.skip-link:focus { top: var(--s-3); }
+
+/* --- Layout utilities ----------------------------------------------------- */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--w-wide) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.measure { max-width: var(--w-text); }
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* Faint measurement-grid substrate (used sparingly behind Instruments) */
+.grid-substrate {
+  background-image:
+    linear-gradient(to right, var(--grid-line) var(--hair), transparent var(--hair)),
+    linear-gradient(to bottom, var(--grid-line) var(--hair), transparent var(--hair));
+  background-size: 2rem 2rem;
+}
+
+/* Hairline helper snapped to a single device pixel */
+.hair-t { border-top: var(--hair) solid var(--rule); }
+.hair-b { border-bottom: var(--hair) solid var(--rule); }
+
+/* --- Reveal (micro-motion; JS adds .is-in) -------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}

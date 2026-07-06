@@ -1,0 +1,104 @@
+/* ============================================================================
+   DirectiveForge — design tokens (the closed vocabulary of values)
+   Concept: Calibrated Confession. Paper report / precision instrument.
+   Palette derived in OKLCH from a warm neutral hue + one calibrated ember.
+   ========================================================================== */
+
+/* --- Self-hosted variable fonts ------------------------------------------- */
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/instrument-sans-var.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  font-optical-sizing: auto;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-var.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Metric-adjusted fallbacks (computed in scripts/font-metrics.mjs) → CLS 0 */
+@font-face {
+  font-family: 'Instrument Sans Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 127.77%;
+  ascent-override: 75.92%;
+  descent-override: 19.57%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('Courier');
+  size-adjust: 100.32%;
+  ascent-override: 101.68%;
+  descent-override: 29.91%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* --- Substrate & ink (OKLCH) ------------------------------------------- */
+  --paper:        oklch(0.985 0.004 95);   /* warm near-white report ground  ≈ #FAFAF9 */
+  --paper-sunk:   oklch(0.965 0.005 90);   /* faint recessed instrument ground */
+  --ink:          oklch(0.17 0.006 55);    /* near-black primary text ≈ #0A0A0A */
+  --ink-2:        oklch(0.44 0.008 55);    /* secondary text / labels (≥4.5:1 on paper) */
+  --ink-3:        oklch(0.55 0.010 50);    /* struck baselines / dimmed data */
+  --rule:         oklch(0.895 0.004 80);   /* hairline separators (decorative) */
+  --rule-strong:  oklch(0.82 0.005 75);    /* emphasized hairline */
+  --grid-line:    oklch(0.945 0.003 90);   /* faint measurement-grid graph paper */
+
+  /* --- The one accent: a calibrated ember (nods to "Forge"; not neon) ---- */
+  --ember:        oklch(0.585 0.16 42);    /* error bars, ceremony, fills */
+  --ember-ink:    oklch(0.475 0.145 40);   /* text-safe accent (links, active cmd) */
+  --ember-tint:   color-mix(in oklch, var(--ember) 12%, transparent);
+  --ember-faint:  color-mix(in oklch, var(--ember) 6%, transparent);
+
+  /* --- Type families ----------------------------------------------------- */
+  --font-sans: 'Instrument Sans', 'Instrument Sans Fallback', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', 'Courier New', monospace;
+
+  /* --- Type scale (fluid; dramatic contrast: ~80px display vs ~11px micro) */
+  --fs-display-xl: clamp(2.6rem, 1.15rem + 6vw, 5rem);
+  --fs-display-l:  clamp(1.95rem, 1.15rem + 3.35vw, 3.25rem);
+  --fs-heading:    clamp(1.35rem, 1.12rem + 1.05vw, 1.85rem);
+  --fs-subhead:    clamp(1.05rem, 0.99rem + 0.3vw, 1.2rem);
+  --fs-body:       clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --fs-mono:       0.9375rem;
+  --fs-mono-sm:    0.8125rem;
+  --fs-label:      0.75rem;
+  --fs-micro:      0.6875rem;
+
+  --lh-display: 1.04;
+  --lh-heading: 1.14;
+  --lh-body:    1.6;
+  --lh-mono:    1.5;
+
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.018em;
+  --tracking-label:   0.09em;
+
+  /* --- Space (8px base) --------------------------------------------------- */
+  --s-1: 0.5rem;  --s-2: 0.75rem; --s-3: 1rem;   --s-4: 1.5rem;
+  --s-5: 2rem;    --s-6: 3rem;    --s-7: 4rem;    --s-8: 6rem;   --s-9: 8rem;
+  --section-y: clamp(4.5rem, 8vw, 8rem);
+
+  /* --- Widths ------------------------------------------------------------- */
+  --w-wide:  1080px;
+  --w-text:  680px;
+  --gutter:  clamp(1.25rem, 5vw, 4rem);
+
+  /* --- Radius & hairline -------------------------------------------------- */
+  --radius:   4px;
+  --radius-sm: 3px;
+  --hair: 1px;
+
+  /* --- Motion (the budget IS the design) --------------------------------- */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);   /* arrive, settle, never bounce */
+  --ease-hover: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-reveal: 200ms;
+  --dur-hover:  120ms;
+  --dur-ceremony: 1100ms;
+}
