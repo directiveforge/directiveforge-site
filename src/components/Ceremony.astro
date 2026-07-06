@@ -142,14 +142,14 @@ const pLo = xOf(post.ci[0]), pHi = xOf(post.ci[1]);
   .c-move { transform-box: fill-box; transform-origin: left center; }
 
   /* --- The ONE ceremony: armed (pre) state only under .js ----------------- */
-  .js .ceremony:not(.is-measured) .ceremony__num-post { opacity: 0; transform: translateY(6px); }
-  .js .ceremony:not(.is-measured) .ceremony__num-base-text { color: var(--ink); }
-  .js .ceremony:not(.is-measured) .ceremony__strike { transform: scaleX(0); }
-  .js .ceremony:not(.is-measured) .c-post-ci-draw { transform: scaleX(0); }
-  .js .ceremony:not(.is-measured) .c-post-dot { transform: scale(0); }
-  .js .ceremony:not(.is-measured) .c-move { transform: scaleX(0); }
-  .js .ceremony:not(.is-measured) .ceremony__grade-to,
-  .js .ceremony:not(.is-measured) .ceremony__grade-arrow { opacity: 0; }
+  :global(.js) .ceremony:not(.is-measured) .ceremony__num-post { opacity: 0; transform: translateY(6px); }
+  :global(.js) .ceremony:not(.is-measured) .ceremony__num-base-text { color: var(--ink); }
+  :global(.js) .ceremony:not(.is-measured) .ceremony__strike { transform: scaleX(0); }
+  :global(.js) .ceremony:not(.is-measured) .c-post-ci-draw { transform: scaleX(0); }
+  :global(.js) .ceremony:not(.is-measured) .c-post-dot { transform: scale(0); }
+  :global(.js) .ceremony:not(.is-measured) .c-move { transform: scaleX(0); }
+  :global(.js) .ceremony:not(.is-measured) .ceremony__grade-to,
+  :global(.js) .ceremony:not(.is-measured) .ceremony__grade-arrow { opacity: 0; }
 
   /* Choreographed transitions to the final (measured) state */
   .ceremony__strike { transition: transform 260ms var(--ease-out); }
@@ -167,7 +167,7 @@ const pLo = xOf(post.ci[0]), pHi = xOf(post.ci[1]);
       transform: none !important;
       opacity: 1 !important;
     }
-    .js .ceremony:not(.is-measured) .ceremony__num-base-text { color: var(--ink-3); }
+    :global(.js) .ceremony:not(.is-measured) .ceremony__num-base-text { color: var(--ink-3); }
   }
 
   .ceremony__foot { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-2); }

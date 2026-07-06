@@ -12,7 +12,7 @@ const payload = lines.join('\n');
 ---
 
 <div class:list={['copy-cmd', { 'is-active': active }]}>
-  <div class="copy-cmd__code">
+  <div class="copy-cmd__code" tabindex="0" role="group" aria-label="Install command (scrollable)">
     {lines.map((line) => (
       <div class="copy-cmd__line">
         <span class="copy-cmd__prompt" aria-hidden="true">$</span>
@@ -51,6 +51,7 @@ const payload = lines.join('\n');
     flex: 1 1 auto;
     overflow-x: auto;
   }
+  .copy-cmd__code:focus-visible { outline: 2px solid var(--ember-ink); outline-offset: 2px; border-radius: var(--radius-sm); }
   .copy-cmd__line { display: flex; align-items: baseline; gap: 0.6em; white-space: nowrap; }
   .copy-cmd__prompt {
     color: var(--ink-3);
