@@ -51,8 +51,13 @@ state and never animated. Fixed with `:global(.js)`; re-measured green.)
 
 **Reduced-motion parity** (emulated `prefers-reduced-motion: reduce`): ceremony carries `is-measured`
 immediately, `post` opacity `1`, `transition-duration` `0s`, strike `none` — **final state, zero animation.**
-The section-reveal system is the same: `.reveal` elements gate on `.js` (global stylesheet, not scoped) with a
-generous `IntersectionObserver` + a 2.5 s timeout backstop, so content is never stuck hidden.
+
+**Motion model (deliberately restrained):** the hero ceremony is the **only** entrance motion on the page.
+Scroll-reveal was removed from every non-hero section — an earlier fail-safe timer revealed all sections at
+once ~2.5 s after load (measured: 23/23 `is-in` at `scrollY 0`), which killed the choreography and read as
+"everything pops in together." Removing it is more on-concept (the spine's "budget IS the design; one
+ceremony") and eliminates the whole stuck-hidden bug class — non-hero content renders instantly (measured: **0
+`.reveal` elements**). Remaining motion = the one ceremony + interaction micro-states (hover / copy / focus).
 
 ## 4. Accessibility (axe-core, production build)
 

@@ -125,7 +125,7 @@ const faqLd = JSON.stringify({
     </Section>
 
     <!-- ========== MEASURED, NOT CLAIMED — Statement + emblem ========== -->
-    <Section variant="statement" id="measured" labelledby="meas-h">
+    <Section variant="statement" id="measured" labelledby="meas-h" wide={true}>
       <div class="measured__grid">
         <div class="measured__text">
           <p class="kicker">Measured, not claimed</p>
@@ -150,7 +150,7 @@ const faqLd = JSON.stringify({
             <ArtifactLink path={ARTIFACTS.baseline.path} label={ARTIFACTS.baseline.label} />
           </div>
         </div>
-        <div class="measured__emblem">
+        <aside class="measured__emblem">
           <Stat
             label="A published F, with its error bar"
             value="0.2667"
@@ -165,7 +165,7 @@ const faqLd = JSON.stringify({
             anti-sycophancy-meta activation, at baseline. Even the grades that failed were measured with an
             interval — that is the point.
           </p>
-        </div>
+        </aside>
       </div>
     </Section>
 
@@ -348,11 +348,20 @@ const faqLd = JSON.stringify({
     align-items: start;
   }
   .measured__grid > *, .what__grid > * { min-width: 0; }
-  @media (min-width: 56rem) {
-    .measured__grid { grid-template-columns: 1.2fr 0.8fr; gap: var(--s-7); }
+  /* Prose gets a real book measure (~62ch); the emblem is a bounded lab-report
+     figure aside, never a fluid co-column. The wide-column slack becomes the
+     deliberate gutter, not accidental dead margin. */
+  @media (min-width: 60rem) {
+    .measured__grid {
+      grid-template-columns: minmax(0, 62ch) minmax(300px, 340px);
+      column-gap: clamp(var(--s-6), 4vw, var(--s-8));
+      align-items: start;
+    }
   }
-  .measured__body { margin-top: var(--s-3); color: var(--ink-2); }
-  .measured__cal { margin-top: var(--s-4); color: var(--ink); }
+  .measured__text { max-width: 62ch; }
+  .measured__body { margin-top: var(--s-3); color: var(--ink-2); text-wrap: pretty; }
+  .measured__cal { margin-top: var(--s-4); color: var(--ink); max-width: 62ch; }
+  .measured__emblem { align-self: start; }
   .measured__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); }
   .measured__emblem-note { margin-top: var(--s-3); font-size: var(--fs-mono-sm); color: var(--ink-3); font-family: var(--font-mono); line-height: 1.55; }
 
