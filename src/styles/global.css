@@ -23,6 +23,10 @@ body {
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
+  /* Belt-and-suspenders: never let the page scroll sideways. `clip` (not
+     `hidden`) avoids creating a scroll container, so position:sticky still works
+     and internal overflow-x:auto instruments keep their own scroll. */
+  overflow-x: clip;
 }
 
 /* Typographic detailing (KB-08 §6) */

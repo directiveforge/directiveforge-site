@@ -21,13 +21,17 @@ const text = label ?? path;
   .artifact-link {
     display: inline-flex;
     align-items: baseline;
+    flex-wrap: wrap;
     gap: 0.28em;
+    max-width: 100%;
+    min-width: 0;
     font-size: var(--fs-mono-sm);
     color: var(--ink-2);
     text-decoration: none;
     letter-spacing: -0.01em;
     transition: color var(--dur-hover) var(--ease-hover);
   }
+  .artifact-path { overflow-wrap: anywhere; min-width: 0; }
   .artifact-path {
     text-decoration: underline;
     text-decoration-color: var(--rule-strong);

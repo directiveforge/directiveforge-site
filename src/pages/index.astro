@@ -98,9 +98,11 @@ const faqLd = JSON.stringify({
 
         <div class="proof__grades reveal">
           <p class="proof__grades-text">
-            On the measured slice:
+            On the measured slice:{' '}
             {GRADES.map((g, i) => (
-              <span class="grade-move mono">{g.pack} <span class="grade-move__from">{g.from}</span> <span aria-hidden="true">→</span> <span class="grade-move__to">{g.to}</span>{i < GRADES.length - 1 ? <span class="grade-move__sep" aria-hidden="true"> · </span> : ''}</span>
+              <Fragment>
+                <span class="grade-move mono">{g.pack} <span class="grade-move__from">{g.from}</span> <span aria-hidden="true">→</span> <span class="grade-move__to">{g.to}</span></span>{i < GRADES.length - 1 ? <span class="grade-move__sep" aria-hidden="true"> · </span> : ''}
+              </Fragment>
             ))}
           </p>
           <ArtifactLink path={ARTIFACTS.delta.path} label="derivation & scope — DELTA.md" />
@@ -289,6 +291,7 @@ const faqLd = JSON.stringify({
     gap: var(--s-6);
     align-items: center;
   }
+  .hero__grid > * { min-width: 0; }
   @media (min-width: 60rem) {
     .hero__grid { grid-template-columns: 1.05fr 0.95fr; gap: var(--s-7); }
   }
@@ -317,7 +320,8 @@ const faqLd = JSON.stringify({
   .proof__rows { margin-bottom: var(--s-6); border-bottom: var(--hair) solid var(--rule); }
   .proof__rows--last { margin-bottom: var(--s-5); }
   .proof__grades { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
-  .proof__grades-text { font-size: var(--fs-mono-sm); color: var(--ink-2); }
+  .proof__grades > * { min-width: 0; }
+  .proof__grades-text { font-size: var(--fs-mono-sm); color: var(--ink-2); flex: 1 1 22rem; }
   .grade-move { white-space: nowrap; }
   .grade-move__from { color: var(--ink-3); }
   .grade-move__to { color: var(--ink); font-weight: 600; }
@@ -343,6 +347,7 @@ const faqLd = JSON.stringify({
     gap: var(--s-6);
     align-items: start;
   }
+  .measured__grid > *, .what__grid > * { min-width: 0; }
   @media (min-width: 56rem) {
     .measured__grid { grid-template-columns: 1.2fr 0.8fr; gap: var(--s-7); }
   }
@@ -357,7 +362,8 @@ const faqLd = JSON.stringify({
 
   /* --- Steps --------------------------------------------------------------- */
   .steps { list-style: none; display: flex; flex-direction: column; gap: var(--s-5); }
-  .steps__item { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3) var(--s-4); align-items: start; padding-top: var(--s-4); border-top: var(--hair) solid var(--rule); }
+  .steps__item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3) var(--s-4); align-items: start; padding-top: var(--s-4); border-top: var(--hair) solid var(--rule); }
+  .steps__body { min-width: 0; }
   .steps__n { font-size: var(--fs-heading); color: var(--ember-ink); font-weight: 600; line-height: 1; }
   .steps__lead { font-size: var(--fs-subhead); }
   .steps__text { margin-top: var(--s-2); color: var(--ink-2); max-width: 60ch; }
