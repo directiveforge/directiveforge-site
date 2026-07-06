@@ -76,7 +76,7 @@ const faqLd = JSON.stringify({
 
     <!-- ========== PROOF — Instrument (the hero data asset) ========== -->
     <Section variant="instrument" id="proof" wide={true} labelledby="proof-h">
-      <header class="block-head reveal">
+      <header class="block-head">
         <p class="kicker">The proof, up front</p>
         <h2 id="proof-h">Read the report card before you read the pitch.</h2>
         <p class="block-head__sub measure">
@@ -87,16 +87,16 @@ const faqLd = JSON.stringify({
 
       <div class="proof">
         <p class="proof__group-label kicker">Scores &mdash; higher is better · 0 to 1.0</p>
-        <div class="proof__rows" data-stagger>
-          {SCORE_ROWS.map((row, i) => <div class="reveal"><DeltaRow row={row} showAxis={i === 0} /></div>)}
+        <div class="proof__rows">
+          {SCORE_ROWS.map((row, i) => <DeltaRow row={row} showAxis={i === 0} />)}
         </div>
 
         <p class="proof__group-label kicker">Defects &mdash; removed</p>
-        <div class="proof__rows proof__rows--last" data-stagger>
-          {COUNT_ROWS.map((row, i) => <div class="reveal"><DeltaRow row={row} countMax={13} showAxis={i === 0} /></div>)}
+        <div class="proof__rows proof__rows--last">
+          {COUNT_ROWS.map((row, i) => <DeltaRow row={row} countMax={13} showAxis={i === 0} />)}
         </div>
 
-        <div class="proof__grades reveal">
+        <div class="proof__grades">
           <p class="proof__grades-text">
             On the measured slice:{' '}
             {GRADES.map((g, i) => (
@@ -112,11 +112,11 @@ const faqLd = JSON.stringify({
 
     <!-- ========== REGRESSION — Disclosure at the same weight ========== -->
     <Section variant="disclosure" id="regression" wide={true} labelledby="reg-h">
-      <header class="block-head reveal">
+      <header class="block-head">
         <p class="kicker">Regressions ship too</p>
         <h2 id="reg-h">The row that costs us, in the same table as the wins.</h2>
       </header>
-      <div class="regression reveal">
+      <div class="regression">
         <DeltaRow row={REGRESSION_ROW} />
         <blockquote class="pull">
           We publish the row that costs us, because a report card that only shows the good numbers is marketing.
@@ -127,7 +127,7 @@ const faqLd = JSON.stringify({
     <!-- ========== MEASURED, NOT CLAIMED — Statement + emblem ========== -->
     <Section variant="statement" id="measured" labelledby="meas-h">
       <div class="measured__grid">
-        <div class="measured__text reveal">
+        <div class="measured__text">
           <p class="kicker">Measured, not claimed</p>
           <h2 id="meas-h">The harness is pre-registered.</h2>
           <p class="measured__body">
@@ -150,7 +150,7 @@ const faqLd = JSON.stringify({
             <ArtifactLink path={ARTIFACTS.baseline.path} label={ARTIFACTS.baseline.label} />
           </div>
         </div>
-        <div class="measured__emblem reveal">
+        <div class="measured__emblem">
           <Stat
             label="A published F, with its error bar"
             value="0.2667"
@@ -173,14 +173,14 @@ const faqLd = JSON.stringify({
     <Section variant="ledger" id="what" labelledby="what-h" wide={true}>
       <div class="what__grid">
         <div class="what__col">
-          <header class="block-head reveal">
+          <header class="block-head">
             <p class="kicker">What it is</p>
             <h2 id="what-h">A generator with a proof harness.</h2>
           </header>
           <Ledger items={WHAT_IS} />
         </div>
         <div class="what__col">
-          <header class="block-head reveal">
+          <header class="block-head">
             <p class="kicker">What it is not</p>
             <h2>And what it refuses to be.</h2>
           </header>
@@ -191,7 +191,7 @@ const faqLd = JSON.stringify({
 
     <!-- ========== QUICKSTART — Steps ========== -->
     <Section variant="steps" id="quickstart" labelledby="qs-h">
-      <header class="block-head reveal">
+      <header class="block-head">
         <p class="kicker">60-second quickstart</p>
         <h2 id="qs-h">Three steps to a measured workflow.</h2>
       </header>
@@ -215,7 +215,7 @@ const faqLd = JSON.stringify({
 
     <!-- ========== HONEST LIMITATIONS — Disclosure ========== -->
     <Section variant="disclosure" id="limitations" labelledby="lim-h" wide={true}>
-      <header class="block-head reveal">
+      <header class="block-head">
         <p class="kicker">Honest limitations</p>
         <h2 id="lim-h">Where the numbers stop.</h2>
         <p class="block-head__sub measure">
@@ -229,7 +229,7 @@ const faqLd = JSON.stringify({
     <Section variant="ledger" id="freshness" labelledby="fresh-h" wide={true}>
       <div class="what__grid">
         <div class="what__col">
-          <header class="block-head reveal">
+          <header class="block-head">
             <p class="kicker">Freshness</p>
             <h2 id="fresh-h">Knowledge rots silently. The cadence is public.</h2>
           </header>
@@ -239,7 +239,7 @@ const faqLd = JSON.stringify({
           ]} />
         </div>
         <div class="what__col">
-          <header class="block-head reveal">
+          <header class="block-head">
             <p class="kicker">Feedback</p>
             <h2>Every report answered. Zero silent drops.</h2>
           </header>
@@ -253,7 +253,7 @@ const faqLd = JSON.stringify({
 
     <!-- ========== SKEPTIC FAQ — Disclosure (FAQPage) ========== -->
     <Section variant="disclosure" id="faq" labelledby="faq-h">
-      <header class="block-head reveal">
+      <header class="block-head">
         <p class="kicker">For the skeptic</p>
         <h2 id="faq-h">The questions a Hacker News reader asks first.</h2>
       </header>
@@ -269,7 +269,7 @@ const faqLd = JSON.stringify({
 
     <!-- ========== CLOSING CTA — Statement ========== -->
     <Section variant="statement" id="install" labelledby="close-h">
-      <div class="closing reveal">
+      <div class="closing">
         <h2 id="close-h" class="closing__h">The F grades ship in the same table as the wins.</h2>
         <div class="closing__cta">
           <CopyCommand lines={[...INSTALL_LINES]} active={true} label="Copy the install command" />
