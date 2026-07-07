@@ -22,6 +22,10 @@ body {
   background: var(--paper);
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
+  /* Long unbreakable tokens in prose (e.g. generator/PROJECT_SETUP_PROMPT.md)
+     must wrap — never overflow the viewport. Inherited by all body copy;
+     white-space:nowrap scroll containers (the command box) are unaffected. */
+  overflow-wrap: break-word;
   min-height: 100vh;
   /* Belt-and-suspenders: never let the page scroll sideways. `clip` (not
      `hidden`) avoids creating a scroll container, so position:sticky still works
