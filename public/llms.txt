@@ -1,20 +1,30 @@
 # DirectiveForge
 
-> An AI-workflow generator that publishes its own report card.
+> An AI-workflow generator that publishes its own report card. It reads your codebase and forges a project-specific workflow — rules, skills, commands, agents, MCP config, memory — then measures the pieces it ships against a pre-registered harness and commits the raw scores, weak grades included.
 
-- **Canonical URL:** https://directiveforge.com/
-- **Repository:** https://github.com/directiveforge/directiveforge
-- **Version:** 0.20.0
-- **License:** MIT
+DirectiveForge is a Claude Code plugin and a paste-in generator — not a CLI or a SaaS. It installs 22 measured skills across three packs (decision, naming, design-elevation) plus a proof harness that scores the generator on itself. Every published figure carries its n, its method, and a 95% CI — or an explicit single-run, directional caveat. Version 0.20.0, MIT-licensed.
 
-## Install
+Install: `claude plugin marketplace add directiveforge/directiveforge && claude plugin install directiveforge`
 
-```
-claude plugin marketplace add directiveforge/directiveforge && claude plugin install directiveforge
-```
+## Start here
 
-## What it is
+- [DirectiveForge](https://directiveforge.com/): the one-page overview with the measured delta table.
+- [Source repository](https://github.com/directiveforge/directiveforge): the full public kit.
+- [README](https://github.com/directiveforge/directiveforge/blob/main/README.md): canonical overview, the delta table, and the honest limitations.
+- [Quick start](https://github.com/directiveforge/directiveforge/blob/main/QUICK_START.md): install and generate a workflow in 60 seconds.
 
-- An AI-workflow generator with a pre-registered proof harness.
-- 22 measured skills across decision, naming, and design packs.
-- Publishes raw scores — including F grades and a regression — rather than claiming quality.
+## Generate a workflow
+
+- [Project setup prompt](https://github.com/directiveforge/directiveforge/blob/main/generator/PROJECT_SETUP_PROMPT.md): paste at your target project's root to generate its CLAUDE.md, rules, commands, agents, and MCP config.
+- [Cursor workflow](https://github.com/directiveforge/directiveforge/blob/main/workflows/WORKFLOW-CURSOR.md): how Cursor consumes the skills as files.
+
+## Measured, not claimed
+
+- [Delta report](https://github.com/directiveforge/directiveforge/blob/main/harness/results/2026-07-03-delta/DELTA.md): the F→B/A movements with Wilson 95% CIs, and the regression that shipped in the same table.
+- [Harness spec](https://github.com/directiveforge/directiveforge/blob/main/harness/HARNESS-SPEC.md): the pre-registered measurement spec, committed before any run.
+- [Runbook](https://github.com/directiveforge/directiveforge/blob/main/harness/RUNBOOK.md): how to reproduce the numbers.
+
+## Freshness and feedback
+
+- [Vigilance loop](https://github.com/directiveforge/directiveforge/blob/main/workflows/KIT-VIGILANCE.md): a daily scan, a weekly synthesis, a monthly integration.
+- [Dispositions](https://github.com/directiveforge/directiveforge/blob/main/feedback/DISPOSITIONS-v0.19.0.md): every friction report answered — fixed, deferred, or rejected with a reason. Zero silent drops.
