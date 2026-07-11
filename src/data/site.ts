@@ -194,7 +194,7 @@ export const WHAT_IS_NOT = [
   { lead: 'Not a CLI or a SaaS', body: 'There is no binary and no server. The plugin installs skills; the generator is a prompt you paste; upgrades run through a manifest.' },
   { lead: 'Not a 200-skill catalog', body: '22 skills, each with a published trigger score. Breadth is not the pitch; measurement is.' },
   { lead: 'Not infrastructure benchmarks', body: 'No latency, RSS, or throughput numbers. The harness measures workflow-artifact quality and generator behavior on fixtures — a different axis entirely.' },
-  { lead: 'Not autonomous', body: 'The generator asks before it writes. Upgrade mode dry-runs by default. /report-friction never submits anything without your explicit review. Nothing edits your repo behind your back.' },
+  { lead: 'Not autonomous', body: 'The generator asks before it writes. Upgrade mode dry-runs by default. /directiveforge:report-friction never submits anything without your explicit review. Nothing edits your repo behind your back.' },
   { lead: 'Not self-congratulatory', body: 'The baseline published F grades. The numbers are recorded before they are fixed, and the regressions ship in the same table as the wins.' },
 ];
 
@@ -202,7 +202,7 @@ export const QUICKSTART = [
   {
     n: 1,
     lead: 'Install the skills and commands as a plugin',
-    body: 'Two commands. This installs the 22 measured skills (decision / naming / design packs) and the workflow commands, including /report-friction.',
+    body: 'Two commands. This installs the 22 measured skills (decision / naming / design packs) and the workflow commands, including /directiveforge:report-friction.',
     command: [...INSTALL_LINES],
   },
   {
