@@ -32,7 +32,17 @@ carry `x-robots-tag: noindex` by default, so the preview stays out of search.
 1. In the Vercel project: **Settings → Domains → add `directiveforge.com`** (and `www` if desired).
 2. Point DNS at Vercel (apex `A 76.76.21.21`, or the `ALIAS`/`ANAME` Vercel shows; `www` → `cname.vercel-dns.com`).
 3. Promote the reviewed build to production: `npx vercel --prod` (CLI) or set the production branch (git import).
-4. `site` in `astro.config.mjs` and the canonical/OG are already `https://directiveforge.com/` — no code change needed.
+4. **Canonical is `www` (shipped 2026-07-14).** Production serves `www.directiveforge.com`; the apex
+   `directiveforge.com` 308-redirects to it. `astro.config.mjs` `site` = `https://www.directiveforge.com`, and
+   `Base.astro`/`index.astro` read `Astro.site`, so sitemap + canonical + OG + JSON-LD all match production. To move
+   hosts later, edit `site` in the config — nothing else hardcodes a host.
+
+## IndexNow (search-engine ping — automatic)
+Every production deploy auto-submits the site's URLs to IndexNow (Bing / Yandex / Seznam / Naver / Yep) via
+`.github/workflows/indexnow.yml`, which fires on Vercel's production `deployment_status` — so a fresh build is
+discovered in minutes, not on the next organic crawl. No secret is needed: the key at
+`public/da2e66428b193eb09cdbec284de9c097.txt` is public by design. To re-ping by hand, run the **IndexNow**
+workflow (Actions → Run workflow) or `npm run indexnow` locally (`npm run indexnow -- --dry-run` previews the payload).
 
 ## Post-deploy re-verify (recommended, 1 min)
 Re-run Lighthouse against the live URL to confirm the CDN numbers match the local build:
