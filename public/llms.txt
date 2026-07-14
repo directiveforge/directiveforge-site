@@ -8,7 +8,7 @@ Install: `claude plugin marketplace add directiveforge/directiveforge && claude 
 
 ## Start here
 
-- [DirectiveForge](https://directiveforge.com/): the one-page overview with the measured delta table.
+- [DirectiveForge](https://www.directiveforge.com/): the one-page overview with the measured delta table.
 - [Source repository](https://github.com/directiveforge/directiveforge): the full public kit.
 - [README](https://github.com/directiveforge/directiveforge/blob/main/README.md): canonical overview, the delta table, and the honest limitations.
 - [Quick start](https://github.com/directiveforge/directiveforge/blob/main/QUICK_START.md): install and generate a workflow in 60 seconds.

@@ -2,10 +2,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Fully static build. Canonical apex is directiveforge.com; the operator cuts the
-// apex over at the review gate — preview deploys stay on their Vercel preview URL.
+// Fully static build. Canonical host is www.directiveforge.com — production serves
+// www and the apex directiveforge.com 308-redirects to it, so sitemap + canonical +
+// OG must all be www (Base.astro reads Astro.site, so this value is the one source).
 export default defineConfig({
-  site: 'https://directiveforge.com',
+  site: 'https://www.directiveforge.com',
   trailingSlash: 'never',
   integrations: [sitemap()],
   build: {

@@ -16,6 +16,9 @@ import {
   CALIBRATION, ARTIFACTS,
 } from '../data/site';
 
+// Canonical site URL from astro.config `site` (www — the apex 308-redirects there).
+const canonicalUrl = new URL('/', Astro.site ?? 'https://www.directiveforge.com').href;
+
 const softwareLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -26,7 +29,7 @@ const softwareLd = JSON.stringify({
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   license: 'https://opensource.org/licenses/MIT',
   codeRepository: REPO_URL,
-  url: 'https://directiveforge.com/',
+  url: canonicalUrl,
   description:
     'An AI-workflow generator that publishes its own report card. It reads your codebase and forges a project-specific workflow, then measures the pieces it ships against a pre-registered harness and commits the raw scores, weak grades included.',
 });

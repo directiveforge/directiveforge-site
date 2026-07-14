@@ -16,7 +16,9 @@ const {
   path = '/',
 } = Astro.props;
 
-const site = 'https://directiveforge.com';
+// Single source of truth: the `site` set in astro.config.mjs (www — the apex
+// 308-redirects there). Fallback keeps types honest; config always sets it.
+const site = Astro.site ?? new URL('https://www.directiveforge.com');
 const canonical = new URL(path, site).href;
 const ogImage = new URL('/og.png', site).href;
 ---
