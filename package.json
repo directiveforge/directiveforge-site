@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "indexnow": "node scripts/indexnow-submit.mjs",
     "verify": "astro build"
   },
   "dependencies": {

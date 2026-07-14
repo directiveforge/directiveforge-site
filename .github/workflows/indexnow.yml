@@ -1,0 +1,29 @@
+name: IndexNow
+
+# Ping IndexNow after a successful *production* deploy so Bing / Yandex / Seznam /
+# Naver / Yep discover the new build in minutes instead of on the next organic
+# crawl. Vercel's GitHub integration posts a deployment_status when a deploy
+# finishes; we act only on the production one. workflow_dispatch is a manual
+# re-submit for when you want to nudge the engines by hand.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    # A production deploy just succeeded, or a human pressed "Run workflow".
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment_status.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Submit current URLs to IndexNow
+        run: node scripts/indexnow-submit.mjs
