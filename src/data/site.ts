@@ -185,7 +185,7 @@ export const CALIBRATION = {
 // --- Ledger content (verbatim-faithful to README.md) ------------------------
 export const WHAT_IS = [
   { lead: 'A generator, not a catalog', body: 'It reads your codebase and synthesizes a workflow for your stack and conventions — not a pile of prebuilt components to pick from.' },
-  { lead: '22 measured skills', body: 'Across three packs — decision (12), naming (6), design-elevation (4) — each with trigger and activation numbers in the harness results, not just prose.' },
+  { lead: '22 trigger-scored skills', body: 'Across three packs — decision (12), naming (6), design-elevation (4). Every skill carries a published trigger score; activation-repeatability is measured for the 12 decision skills (naming and design deferred per a spend circuit-breaker), and static and rubric scores cover all 22. The numbers live in the harness results, not just prose.' },
   { lead: 'A proof harness', body: 'It scores the generator on itself: artifact-level statistical scoring (trigger F1, activation repeatability with CIs, anchored rubrics) plus an end-to-end benchmark on synthetic fixture repos with answer keys.' },
   { lead: 'A vigilance loop', body: 'It scans the AI ecosystem daily, synthesizes weekly, and integrates monthly — so the kit’s knowledge does not silently rot as models and frameworks move.' },
 ];
@@ -202,7 +202,7 @@ export const QUICKSTART = [
   {
     n: 1,
     lead: 'Install the skills and commands as a plugin',
-    body: 'Two commands. This installs the 22 measured skills (decision / naming / design packs) and the workflow commands, including /directiveforge:report-friction.',
+    body: 'Two commands. This installs the 22 skills (decision / naming / design packs) and the workflow commands, including /directiveforge:report-friction.',
     command: [...INSTALL_LINES],
   },
   {
@@ -257,6 +257,6 @@ export const ARTIFACTS = {
   cursorWorkflow: { path: 'workflows/WORKFLOW-CURSOR.md', label: 'workflows/WORKFLOW-CURSOR.md' },
   vigilance: { path: 'workflows/KIT-VIGILANCE.md', label: 'workflows/KIT-VIGILANCE.md' },
   digestFormat: { path: 'vigilance/PUBLIC-DIGEST-FORMAT.md', label: 'vigilance/PUBLIC-DIGEST-FORMAT.md' },
-  dispositions: { path: 'feedback/DISPOSITIONS-v0.19.0.md', label: 'feedback/DISPOSITIONS-v0.19.0.md' },
+  dispositions: { path: 'feedback/DISPOSITIONS-v0.20.0.md', label: 'feedback/DISPOSITIONS-v0.20.0.md' },
   baseline: { path: 'harness/results/2026-07-03-baseline/', label: 'results/2026-07-03-baseline/' },
 } as const;

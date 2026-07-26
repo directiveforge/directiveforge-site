@@ -35,7 +35,7 @@ Support line facts: MIT-licensed · version 0.20.0 · a Claude Code plugin (one-
 claude plugin marketplace add directiveforge/directiveforge
 claude plugin install directiveforge
 ```
-Installs: "the 22 measured skills (decision / naming / design packs) and the workflow commands, including `/report-friction`."
+Installs: "the 22 skills (decision / naming / design packs) and the workflow commands, including `/report-friction`."
 Secondary CTA → `https://github.com/directiveforge/directiveforge`
 
 ## THE DELTA TABLE — 9 rows, exact numbers + CIs (README.md 12–22; artifacts verified)
@@ -75,7 +75,7 @@ false-positive also lost a tone-check positive — a real trade, filed. Verbatim
 
 ## What it IS (README.md 56–61)
 - A **generator, not a catalog** — reads your codebase and synthesizes a workflow for *your* stack; not a pile of prebuilt components.
-- **22 measured skills** across three packs — decision (12), naming (6), design-elevation (4) — each with trigger + activation numbers in the harness.
+- **22 skills, each with a published trigger score** across three packs — decision (12), naming (6), design-elevation (4). Activation-repeatability (L1.3) is measured for the 12 decision skills only — naming and design were deferred per a spend circuit-breaker; static (L1.1) and rubric (L1.4) cover all 22. (Corrected 2026-07-26 to match kit README.md:76 post-P1; the prior wording asserted activation for all 22 and was false.)
 - A **proof harness** that scores the generator on itself: artifact-level statistical scoring (trigger F1, activation repeatability with CIs, anchored rubrics) + an end-to-end generator benchmark on synthetic fixtures with answer keys.
 - A **vigilance loop**: scan daily, synthesize weekly, integrate monthly.
 

@@ -252,7 +252,7 @@ const faqLd = JSON.stringify({
           </header>
           <Ledger items={[
             { lead: '/directiveforge:report-friction', body: 'Harvests the defect (file:line, expected vs actual, severity), sanitizes paths and names, and stops at a review gate. Nothing is submitted until you approve it.' },
-            { lead: 'The disposition guarantee', body: 'Every report is answered in a public DISPOSITIONS file — fixed, deferred-with-reason, or rejected-with-reason.', artifact: ARTIFACTS.dispositions },
+            { lead: 'The disposition guarantee', body: 'Every report is answered — on the issue when it is filed as one, and in a public disposition record (a per-release DISPOSITIONS file or a dated field-trial log) with an explicit disposition: fixed, deferred-with-reason, or rejected-with-reason. Zero silent drops.', artifact: ARTIFACTS.dispositions },
           ]} />
         </div>
       </div>

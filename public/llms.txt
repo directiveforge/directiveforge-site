@@ -2,7 +2,7 @@
 
 > An AI-workflow generator that publishes its own report card. It reads your codebase and forges a project-specific workflow — rules, skills, commands, agents, MCP config, memory — then measures the pieces it ships against a pre-registered harness and commits the raw scores, weak grades included.
 
-DirectiveForge is a Claude Code plugin and a paste-in generator — not a CLI or a SaaS. It installs 22 measured skills across three packs (decision, naming, design-elevation) plus a proof harness that scores the generator on itself. Every published figure carries its n, its method, and a 95% CI — or an explicit single-run, directional caveat. Version 0.20.0, MIT-licensed.
+DirectiveForge is a Claude Code plugin and a paste-in generator — not a CLI or a SaaS. It installs 22 skills across three packs (decision, naming, design-elevation) — each with a published trigger score, activation-repeatability measured for the 12 decision skills — plus a proof harness that scores the generator on itself. Every published figure carries its n, its method, and a 95% CI — or an explicit single-run, directional caveat. Version 0.20.0, MIT-licensed.
 
 Install: `claude plugin marketplace add directiveforge/directiveforge && claude plugin install directiveforge`
 
@@ -27,4 +27,5 @@ Install: `claude plugin marketplace add directiveforge/directiveforge && claude 
 ## Freshness and feedback
 
 - [Vigilance loop](https://github.com/directiveforge/directiveforge/blob/main/workflows/KIT-VIGILANCE.md): a daily scan, a weekly synthesis, a monthly integration.
-- [Dispositions](https://github.com/directiveforge/directiveforge/blob/main/feedback/DISPOSITIONS-v0.19.0.md): every friction report answered — fixed, deferred, or rejected with a reason. Zero silent drops.
+- [Dispositions](https://github.com/directiveforge/directiveforge/blob/main/feedback/DISPOSITIONS-v0.20.0.md): every friction report answered — fixed, deferred, or rejected with a reason. Zero silent drops.
+- [Field-trial dispositions](https://github.com/directiveforge/directiveforge/blob/main/feedback/2026-07-14-field-trial-01.md): the first external field trial — 11 defects and one field signal, each with a disposition and a target release.
