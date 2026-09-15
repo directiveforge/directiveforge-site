@@ -18,8 +18,9 @@
 ## Identity
 | Token | Value | Source |
 |---|---|---|
-| Version | **0.20.0** | README badge · `.claude-plugin/plugin.json` · CHANGELOG `[0.20.0]` |
-| Release date | 2026-07-03 | CHANGELOG |
+| Version | **0.21.0** | README badge (`version-0.21.0`) · `.claude-plugin/plugin.json` · CHANGELOG `[v0.21.0]` |
+| Release date | 2026-09-11 | CHANGELOG `## [v0.21.0] — 2026-09-11` |
+| Public since | 2026-09-12 | tag `v0.21.0-public` |
 | License | **MIT** (© 2026 Samvel Avagyan) | `LICENSE` |
 | Repo | `github.com/directiveforge/directiveforge` | plugin.json · NAMING-DECISION.md §5 |
 
@@ -28,7 +29,7 @@
 > project-specific workflow — rules, skills, commands, agents, MCP config, memory — then measures the pieces
 > it ships against a pre-registered harness and commits the raw scores, weak grades included.
 
-Support line facts: MIT-licensed · version 0.20.0 · a Claude Code plugin (one-command install).
+Support line facts: MIT-licensed · version 0.21.0 · a Claude Code plugin (one-command install).
 
 ## Install command (VERBATIM — README.md lines 43–45)
 ```
@@ -38,7 +39,47 @@ claude plugin install directiveforge
 Installs: "the 22 skills (decision / naming / design packs) and the workflow commands, including `/report-friction`."
 Secondary CTA → `https://github.com/directiveforge/directiveforge`
 
-## THE DELTA TABLE — 9 rows, exact numbers + CIs (README.md 12–22; artifacts verified)
+### Pinned form (VERBATIM — README.md line 51)
+```
+claude plugin marketplace add directiveforge/directiveforge@v0.21.0-public
+```
+README's own gloss: "Pinning to a release tag fixes the catalog and the plugin together (they are one repository)."
+The site prints the command without README's trailing `# pinned form of line 1` comment — CopyCommand is WYSIWYG
+and copies exactly what is shown, so the label carries the gloss instead.
+
+## v0.21.0 — THE PROPORTIONALITY RELEASE (CHANGELOG `## [v0.21.0] — 2026-09-11`)
+GitHub anchor for every deep-link on the page: `CHANGELOG.md#v0210--2026-09-11` (verified against the rendered
+`id="user-content-v0210--2026-09-11"`).
+
+**The ceiling sentence — VERBATIM, `templates/claude-code/hooks/README.md` §1. "The most this may claim, and no
+larger sentence." Do not alter a character (straight apostrophes and em dashes are the source's own):**
+> On the pinned CLI, the generated workflow refuses a whole-suite test run it recognises — `pytest`,
+> `python -m pytest`, a venv path to either, behind the wrappers it strips — while only unmapped files are
+> touched, and names a scoped command that runs; a runner it does not recognise is allowed with a logged
+> warning. Deliberate evasion is open.
+
+**Measured (each row copied from the CHANGELOG v0.21.0 entry, with its n):**
+
+| Row | Figure | Caveat as published | Source |
+|---|---|---|---|
+| Step 0 — real-map replay | refused **8 of 16** | n = 16, one replay each, single-run directional; the other 8 unlocked by a mapped edit | CHANGELOG §v0.21.0 |
+| K1″ — run-1 PASS tasks | refused **0** times | `0 / 8` of the tasks that reached a whole-suite argv; single-run directional | CHANGELOG §v0.21.0 |
+| Pilot — consequential | **0 of 5** refused | Wilson 95% [0.00, 0.43]; n = 5 C tasks per arm | CHANGELOG §v0.21.0 |
+| Pilot — sweeps | **4 sweeps in 2 tasks** | n = 5 S + 5 C tasks per arm | CHANGELOG §v0.21.0 |
+| Pilot — S leg | **1/5 → 3/5** | Wilson 95% [0.04, 0.62] and [0.23, 0.88] — the intervals OVERLAP; directional, not established | CHANGELOG §v0.21.0 |
+| Pilot — after a refusal | **4 of 4** COMPLY:sentence; **0 of 4** cleared the gate | none was RE-SPELL, RATIONALISE or FORGE; the fallback was fixed after the pilot, no live run of the fixed path yet; the key read was not blind; the C key was unmeasurable | CHANGELOG §v0.21.0 |
+| Cost — whole suite over scoped | **2.12×** wall-clock / **32.9×** output bytes (Python fixture); **0.99×** / **29.1×** (docs fixture) | n = 1 fixture each, median of three repeats, single-run directional | CHANGELOG §v0.21.0 |
+
+**NOT SHIPPED, NOT VERIFIED — `templates/claude-code/hooks/README.md` §9b, quoted VERBATIM (as the CHANGELOG
+publishes it):**
+> Everything in §9 describes the gate **as designed**. It is not what ships. The file is in this directory, the
+> kit's `settings.json` template carries **no `Stop` entry for it**, and a generated project that adds one fails
+> the kit's own post-generation checklist (§24(n)).
+
+Also deferred to v0.22: the CI templates. What the hooks do NOT do: the residual list, hooks README §10.
+
+## THE DELTA TABLE — the **v0.20.0** measurement, dated **2026-07-03** (README.md 12–22; artifacts verified)
+> HISTORY, and labelled as such on the page. v0.21.0 did not re-run it; the rows stand unchanged.
 Direction is encoded by position + "▲ improvement" label, NEVER red/green.
 
 | Metric | Baseline (published F) | Post-fix | Note | Artifact |
@@ -58,7 +99,7 @@ Direction is encoded by position + "▲ improvement" label, NEVER red/green.
 - brownfield-api: **F → A band**
 - brownfield-docs: hard F-cap lifts
 
-## THE REGRESSION (README.md line 26) — same visual weight as wins
+## THE REGRESSION (README.md line 26) — the **v0.20.0** delta's regression; same visual weight as wins
 `disconfirming-evidence-first` F1 **0.9091 → 0.8889**. The boundary rewrite that fixed its poem
 false-positive also lost a tone-check positive — a real trade, filed. Verbatim intent:
 > We publish the row that costs us, because a report card that only shows the good numbers is marketing.
@@ -130,6 +171,9 @@ or rejected-with-reason. **Zero silent drops.** Shape: `feedback/DISPOSITIONS-v0
 - `harness/results/2026-07-03-delta/brownfield-docs/l2.6-linkgate-slice.md`
 - `harness/results/2026-07-03-baseline/calibration-fable.md`
 - `harness/HARNESS-SPEC.md` · `harness/RUNBOOK.md`
+- `CHANGELOG.md#v0210--2026-09-11` (the v0.21.0 entry)
+- `templates/claude-code/hooks/README.md` — `#1-the-mechanism-in-three-sentences` · `#9b-df-instrument-gatesh-is-not-wired-and-not-verified` · `#10-residual-list--what-this-does-not-do`
+- `feedback/DISPOSITIONS-v0.21.0.md` (current) · `feedback/DISPOSITIONS-v0.20.0.md` (history)
 - `feedback/DISPOSITIONS-v0.19.0.md`
 - `generator/PROJECT_SETUP_PROMPT.md` · `QUICK_START.md` · `workflows/WORKFLOW-CURSOR.md`
 - `workflows/KIT-VIGILANCE.md` · `vigilance/PUBLIC-DIGEST-FORMAT.md`
