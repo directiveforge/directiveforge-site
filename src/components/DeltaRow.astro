@@ -16,6 +16,8 @@ interface Props {
   showAxis?: boolean; // render the 0 / 0.5 / 1.0 scale (first row of a group only)
 }
 const { row, countMax = 13, ceremony = false, showAxis = false } = Astro.props;
+// One arrowhead marker per rendered row — ids must be unique in the document (ten rows once shared `dfArrow`).
+const arrowId = 'dfArrow-' + `${row.kind}-${row.skill}-${row.metric}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ---- plot geometry (viewBox units; strokes use non-scaling-stroke) ----------
 const W = 1000, H = 52, padL = 34, padR = 34, axisY = 28;
@@ -76,7 +78,7 @@ const gl = [0, 0.5, 1].map((v) => ({ v, x: xOf(v) }));
     {isScore && s && (
       <>
         <!-- movement arrow above the axis -->
-        <line class="delta-move" x1={s.bx} y1="16" x2={s.px} y2="16" marker-end="url(#dfArrow)" vector-effect="non-scaling-stroke" />
+        <line class="delta-move" x1={s.bx} y1="16" x2={s.px} y2="16" marker-end={`url(#${arrowId})`} vector-effect="non-scaling-stroke" />
         <!-- baseline CI (faint) -->
         {s.baseCI && (
           <g class="delta-ci delta-ci--base">
@@ -103,13 +105,13 @@ const gl = [0, 0.5, 1].map((v) => ({ v, x: xOf(v) }));
     {!isScore && c && (
       <>
         <line class="delta-tally-base" x1={padL} y1={axisY} x2={padL + c.bw} y2={axisY} vector-effect="non-scaling-stroke" />
-        <line class="delta-move" x1={padL + c.bw} y1="16" x2={padL} y2="16" marker-end="url(#dfArrow)" vector-effect="non-scaling-stroke" />
+        <line class="delta-move" x1={padL + c.bw} y1="16" x2={padL} y2="16" marker-end={`url(#${arrowId})`} vector-effect="non-scaling-stroke" />
         <circle class="delta-dot delta-dot--zero" cx={padL} cy={axisY} r="5.5" />
       </>
     )}
 
     <defs>
-      <marker id="dfArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M0,1 L9,5 L0,9" class="delta-arrowhead" />
       </marker>
     </defs>

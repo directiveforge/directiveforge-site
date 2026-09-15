@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "indexnow": "node scripts/indexnow-submit.mjs",
-    "verify": "astro build"
+    "verify": "astro build",
+    "og": "bash scripts/gen-og.sh"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
