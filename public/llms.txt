@@ -2,7 +2,7 @@
 
 > An AI-workflow generator that publishes its own report card. It reads your codebase and forges a project-specific workflow — rules, skills, commands, agents, MCP config, memory — then measures the pieces it ships against a pre-registered harness and commits the raw scores, weak grades included.
 
-DirectiveForge is a Claude Code plugin and a paste-in generator — not a CLI or a SaaS. It installs 22 skills across three packs (decision, naming, design-elevation) — each with a published trigger score, activation-repeatability measured for the 12 decision skills — plus a proof harness that scores the generator on itself. Every published figure carries its n, its method, and a 95% CI — or an explicit single-run, directional caveat. Version 0.20.0, MIT-licensed.
+DirectiveForge is a Claude Code plugin and a paste-in generator — not a CLI or a SaaS. It installs 22 skills across three packs (decision, naming, design-elevation) — each with a published trigger score, activation-repeatability measured for the 12 decision skills — plus a proof harness that scores the generator on itself. Every published figure carries its n, its method, and a 95% CI — or an explicit single-run, directional caveat. Version 0.21.0, MIT-licensed.
 
 Install: `claude plugin marketplace add directiveforge/directiveforge && claude plugin install directiveforge`
 
@@ -23,9 +23,12 @@ Install: `claude plugin marketplace add directiveforge/directiveforge && claude 
 - [Delta report](https://github.com/directiveforge/directiveforge/blob/main/harness/results/2026-07-03-delta/DELTA.md): the F→B/A movements with Wilson 95% CIs, and the regression that shipped in the same table.
 - [Harness spec](https://github.com/directiveforge/directiveforge/blob/main/harness/HARNESS-SPEC.md): the pre-registered measurement spec, committed before any run.
 - [Runbook](https://github.com/directiveforge/directiveforge/blob/main/harness/RUNBOOK.md): how to reproduce the numbers.
+- [CHANGELOG § v0.21.0](https://github.com/directiveforge/directiveforge/blob/main/CHANGELOG.md#v0210--2026-09-11): the proportionality release — a hook set that reacts to a whole-suite test run on an unmapped change, with what it measured (step 0 refused 8 of 16, n = 16 single-run replay; a first pilot of 5 S + 5 C tasks per arm with Wilson intervals) and what it did not.
+- [Hooks README](https://github.com/directiveforge/directiveforge/blob/main/templates/claude-code/hooks/README.md): the ceiling sentence the kit stands behind (§1), the Stop instrument gate that is not wired and NOT VERIFIED (§9b), and the residual list of what the hooks do not do (§10).
 
 ## Freshness and feedback
 
 - [Vigilance loop](https://github.com/directiveforge/directiveforge/blob/main/workflows/KIT-VIGILANCE.md): a daily scan, a weekly synthesis, a monthly integration.
-- [Dispositions](https://github.com/directiveforge/directiveforge/blob/main/feedback/DISPOSITIONS-v0.20.0.md): every friction report answered — fixed, deferred, or rejected with a reason. Zero silent drops.
+- [Dispositions](https://github.com/directiveforge/directiveforge/blob/main/feedback/DISPOSITIONS-v0.21.0.md): every friction report answered — fixed, deferred, or rejected with a reason. Zero silent drops.
+- [Dispositions, v0.20.0](https://github.com/directiveforge/directiveforge/blob/main/feedback/DISPOSITIONS-v0.20.0.md): the previous release-close accounting, kept as history.
 - [Field-trial dispositions](https://github.com/directiveforge/directiveforge/blob/main/feedback/2026-07-14-field-trial-01.md): the first external field trial — 11 defects and one field signal, each with a disposition and a target release.

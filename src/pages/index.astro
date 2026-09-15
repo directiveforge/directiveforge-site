@@ -10,10 +10,11 @@ import Stat from '../components/Stat.astro';
 import Ledger from '../components/Ledger.astro';
 import ArtifactLink from '../components/ArtifactLink.astro';
 import {
-  HERO_H1, HERO_LEAD, INSTALL_LINES, REPO_URL, VERSION,
-  SCORE_ROWS, COUNT_ROWS, REGRESSION_ROW, GRADES,
+  HERO_H1, HERO_LEAD, INSTALL_LINES, INSTALL_PINNED, INSTALL_PINNED_NOTE, REPO_URL, VERSION,
+  SCORE_ROWS, COUNT_ROWS, REGRESSION_ROW, GRADES, DELTA_VERSION, DELTA_DATE,
   WHAT_IS, WHAT_IS_NOT, QUICKSTART, LIMITATIONS, FAQ,
   CALIBRATION, ARTIFACTS,
+  V21, CEILING_QUOTE, NOT_WIRED_QUOTE, V21_EMBLEM, V21_MEASURED, V21_NOT_VERIFIED, V21_DEFERRED,
 } from '../data/site';
 
 // Canonical site URL from astro.config `site` (www — the apex 308-redirects there).
@@ -71,18 +72,61 @@ const faqLd = JSON.stringify({
         </div>
 
         <div class="hero__instrument">
-          <p class="kicker hero__instrument-label">The re-measure</p>
+          <p class="kicker hero__instrument-label">The re-measure &middot; v{DELTA_VERSION}</p>
           <Ceremony />
         </div>
       </div>
     </section>
 
+    <!-- ========== v0.21.0 — the proportionality release (Instrument) ========== -->
+    <Section variant="instrument" id="v0-21-0" wide={true} labelledby="v21-h">
+      <header class="block-head">
+        <p class="kicker">{V21.kicker} &middot; {V21.name}</p>
+        <h2 id="v21-h">{V21.heading}</h2>
+        <p class="block-head__sub measure">{V21.mechanism}</p>
+      </header>
+
+      <div class="v21__top">
+        <div class="v21__ceiling">
+          <p class="v21__label kicker">{V21.ceilingIntro}</p>
+          <blockquote class="pull pull--passage">{CEILING_QUOTE.map((seg) => (seg.t === 'code' ? <span class="mono">{seg.v}</span> : seg.t === 'em' ? <em>{seg.v}</em> : <Fragment>{seg.v}</Fragment>))}</blockquote>
+          <p class="v21__attrib">
+            <span>The most it may claim — no larger sentence.</span>
+            <ArtifactLink path={ARTIFACTS.hooksCeiling.path} label={ARTIFACTS.hooksCeiling.label} />
+          </p>
+        </div>
+
+        <aside class="v21__emblem">
+          <Stat
+            label={V21_EMBLEM.label}
+            value={V21_EMBLEM.value}
+            numeric={V21_EMBLEM.numeric}
+            artifact={V21_EMBLEM.artifact}
+          />
+          <p class="v21__emblem-note">{V21_EMBLEM.note}</p>
+        </aside>
+      </div>
+
+      <p class="v21__label v21__label--group kicker">What was measured — each figure with its n</p>
+      <Ledger items={V21_MEASURED} />
+
+      <p class="v21__label v21__label--group kicker">Not shipped, not verified</p>
+      <div class="v21__notwired">
+        <h3 class="v21__notwired-lead">{V21_NOT_VERIFIED.lead}</h3>
+        <p class="v21__notwired-body">{V21_NOT_VERIFIED.body}</p>
+        <blockquote class="pull pull--passage pull--quiet">{NOT_WIRED_QUOTE.map((seg) => (seg.t === 'code' ? <span class="mono">{seg.v}</span> : seg.t === 'em' ? <em>{seg.v}</em> : <Fragment>{seg.v}</Fragment>))}</blockquote>
+        <ArtifactLink path={V21_NOT_VERIFIED.artifact.path} label={V21_NOT_VERIFIED.artifact.label} />
+      </div>
+      <div class="v21__deferred"><Ledger items={V21_DEFERRED} /></div>
+    </Section>
+
     <!-- ========== PROOF — Instrument (the hero data asset) ========== -->
     <Section variant="instrument" id="proof" wide={true} labelledby="proof-h">
       <header class="block-head">
-        <p class="kicker">The proof, up front</p>
+        <p class="kicker">The v{DELTA_VERSION} delta &middot; measured {DELTA_DATE}</p>
         <h2 id="proof-h">Read the report card before you read the pitch.</h2>
         <p class="block-head__sub measure">
+          The v{DELTA_VERSION} re-measure, dated {DELTA_DATE}. It stands unchanged — v{VERSION} did not re-run it.
           Every row below traces to a committed artifact that ships in the repo. Open it and check. These are
           the metrics that carried an <span class="mono">F</span> at baseline, re-measured after the fix.
         </p>
@@ -116,7 +160,7 @@ const faqLd = JSON.stringify({
     <!-- ========== REGRESSION — Disclosure at the same weight ========== -->
     <Section variant="disclosure" id="regression" wide={true} labelledby="reg-h">
       <header class="block-head">
-        <p class="kicker">Regressions ship too</p>
+        <p class="kicker">Regressions ship too &middot; v{DELTA_VERSION}</p>
         <h2 id="reg-h">The row that costs us, in the same table as the wins.</h2>
       </header>
       <div class="regression">
@@ -211,6 +255,13 @@ const faqLd = JSON.stringify({
               <p class="steps__text">{step.body}</p>
               {step.command && <div class="steps__cmd"><CopyCommand lines={step.command} label={`Copy step ${step.n} command`} /></div>}
               {step.artifact && <ArtifactLink path={step.artifact.path} label={step.artifact.label} />}
+              {step.n === 1 && (
+                <div class="steps__pinned">
+                  <p class="steps__pinned-label kicker">Pinned form of line 1</p>
+                  <CopyCommand lines={[INSTALL_PINNED]} label="Copy the pinned install command" />
+                  <p class="steps__pinned-note">{INSTALL_PINNED_NOTE}</p>
+                </div>
+              )}
             </div>
           </li>
         ))}
@@ -334,6 +385,22 @@ const faqLd = JSON.stringify({
   .grade-move__to { color: var(--ink); font-weight: 600; }
   .grade-move__sep { color: var(--rule-strong); }
 
+  /* --- v0.21.0 — the proportionality release ------------------------------- */
+  .v21__top { display: grid; grid-template-columns: 1fr; gap: var(--s-6); align-items: start; margin-bottom: var(--s-6); }
+  .v21__top > * { min-width: 0; }
+  @media (min-width: 60rem) {
+    .v21__top { grid-template-columns: 1.15fr 0.85fr; gap: var(--s-7); }
+  }
+  .v21__label { display: block; margin-bottom: var(--s-2); }
+  .v21__label--group { margin-top: var(--s-6); }
+  .v21__attrib { margin-top: var(--s-3); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3); font-size: var(--fs-mono-sm); font-family: var(--font-mono); color: var(--ink-3); }
+  .v21__emblem-note { margin-top: var(--s-3); font-size: var(--fs-mono-sm); color: var(--ink-3); font-family: var(--font-mono); line-height: 1.55; }
+  .v21__notwired { padding-top: var(--s-4); border-top: var(--hair) solid var(--rule); }
+  .v21__notwired-lead { font-size: var(--fs-subhead); }
+  .v21__notwired-body { margin-top: var(--s-2); color: var(--ink-2); max-width: 64ch; }
+  .v21__notwired .pull { margin-bottom: var(--s-4); }
+  .v21__deferred { margin-top: var(--s-5); }
+
   /* --- Regression ---------------------------------------------------------- */
   .pull {
     margin-top: var(--s-5);
@@ -346,6 +413,14 @@ const faqLd = JSON.stringify({
     color: var(--ink);
     max-width: 40ch;
   }
+  /* A quoted PASSAGE, not an aphorism: `.pull`'s 40ch/display size is calibrated
+     for a short line — a 290-character technical sentence set that way reads at
+     ~33ch per line, well under the spine's ~62ch reading measure. Same chrome,
+     body rhythm. */
+  .pull--passage { font-size: var(--fs-subhead); line-height: 1.5; letter-spacing: 0; max-width: 62ch; text-wrap: pretty; }
+  /* A quote that is NOT measured truth does not carry the accent (spine §2);
+     the distinction is carried by the words above it, never by colour alone. */
+  .pull--quiet { border-left-color: var(--rule-strong); }
 
   /* --- Measured — a centered statement moment with the emblem as its featured
      proof. Distinct rhythm: it rhymes with the centered hero/closing and breaks
@@ -376,6 +451,9 @@ const faqLd = JSON.stringify({
   .steps__text { margin-top: var(--s-2); color: var(--ink-2); max-width: 64ch; }
   .steps__cmd { margin-top: var(--s-3); max-width: 40rem; }
   .steps__item .artifact-link { margin-top: var(--s-2); }
+  .steps__pinned { margin-top: var(--s-4); max-width: 44rem; }
+  .steps__pinned-label { display: block; margin-bottom: var(--s-2); }
+  .steps__pinned-note { margin-top: var(--s-2); font-size: var(--fs-mono-sm); font-family: var(--font-mono); color: var(--ink-3); line-height: 1.55; }
   .steps__more { margin-top: var(--s-5); font-size: var(--fs-mono-sm); color: var(--ink-2); display: inline-flex; gap: 0.5em; align-items: baseline; }
 
   /* --- FAQ ----------------------------------------------------------------- */
